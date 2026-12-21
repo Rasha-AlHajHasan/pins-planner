@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pins">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121119" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fffafb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#170f13" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,21 +18,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121119);--ink:light-dark(#1b1a26,#f1f0f7);--soft:light-dark(#6b6980,#a3a1b8);
---card:light-dark(#f4f3f9,#1d1b28);--line:light-dark(#e4e2ee,#2c2a3a);--acc:light-dark(#cf3415,#ff7a5c);--ok:#18a864}
+--bg:light-dark(#fffafb,#170f13);--ink:light-dark(#2a1a21,#f6edf0);--soft:light-dark(#6e5560,#c2a9b3);
+--card:light-dark(#f8edf1,#25161d);--line:light-dark(#eedbe2,#3b2630);--acc:light-dark(#c2410c,#ff8a5c);
+--brand:light-dark(#8e2a4b,#e891ab);--onbrand:light-dark(#ffffff,#1d0e14);--ok:var(--brand)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:10px}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header.top{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:6px}
 .toprow{display:flex;align-items:center;gap:12px}
 .toprow h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;flex:1;letter-spacing:-.02em}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
-@media(max-width:480px){#themeBtn{padding:0 13px}#themeBtn span{display:none}}
+@media(max-width:480px){#themeBtn,#expBtn{padding:0 13px}#themeBtn span,#expBtn span{display:none}.toprow h1{font-size:25px}.toprow{gap:8px}}
 #note{font-size:13px;color:var(--soft);margin:4px 0 0}
 main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 h2{font-size:20px;margin:22px 0 8px;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -59,7 +60,7 @@ h3{font-size:13px;color:var(--soft);font-weight:700;margin:18px 0 6px}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;border:2px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
 .chip.sel{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent)}
 .chip.add{border-style:dashed;color:var(--soft)}
-.btn{padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.btn{padding:0 18px;border-radius:12px;background:var(--brand);color:var(--onbrand);font-weight:700}
 .btn.ghost{background:var(--card);color:var(--ink)}
 .btn.danger{background:var(--acc);color:#fff}
 .small{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
@@ -71,7 +72,7 @@ h3{font-size:13px;color:var(--soft);font-weight:700;margin:18px 0 6px}
 .cal .wd{font-size:12px;color:var(--soft);text-align:center;font-weight:700}
 .cell{min-height:74px;border-radius:12px;background:var(--card);padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .cell.out{background:none}
-.cell.now{box-shadow:inset 0 0 0 2px var(--acc)}
+.cell.now{box-shadow:inset 0 0 0 2px var(--brand)}
 .cell .n{font-size:13px;font-weight:700}
 .pins{display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
 .pins .ic{width:18px;height:18px}
@@ -96,7 +97,20 @@ h3{font-size:13px;color:var(--soft);font-weight:700;margin:18px 0 6px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 nav.tabs button{height:62px;font-size:13px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav.tabs button svg{width:22px;height:22px}
-nav.tabs button[aria-current=page]{color:var(--ink)}
+nav.tabs button[aria-current=page]{color:var(--brand)}
+nav.tabs button[aria-current=page] svg{background:color-mix(in srgb,var(--brand) 14%,transparent);border-radius:10px;padding:2px 10px;width:44px;height:26px;box-sizing:border-box}
+.toprow h1{color:var(--brand)}
+#ttl{display:flex;align-items:center;gap:6px;text-align:left;min-height:44px;padding:0;font:inherit;color:inherit;letter-spacing:inherit;overflow-wrap:anywhere}
+#ttl svg{width:16px;height:16px;opacity:.45;flex:none}
+.sub{font-size:13px;color:var(--soft);font-weight:600;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kpis div{background:var(--card);border-radius:16px;padding:12px}
+.big{flex:none;font-size:clamp(36px,11vw,48px)}
+.week .sum{font-size:11px}
+.kpis b{display:block;overflow-wrap:anywhere;font-size:20px;font-weight:800;color:var(--brand);line-height:1.1}
+.kpis span{font-size:12px;color:var(--soft);font-weight:600}
+.subs{margin:2px 0 6px 30px;font-size:13px;color:var(--soft)}
+.subs div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
 dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0007}
 dialog form{padding:20px;display:grid;gap:12px}
@@ -114,7 +128,7 @@ label.f input,label.f select,textarea{height:46px;border-radius:12px;border:2px 
 .acts .grow{margin-right:auto}
 textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospace}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;max-width:calc(100vw - 32px);z-index:5}
-#toast button{color:var(--acc);font-weight:800;padding:0 10px}
+#toast button{color:var(--brand);font-weight:800;padding:0 10px}
 #remBar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);max-width:520px;margin:0 auto;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0004;z-index:6}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -123,9 +137,9 @@ textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospa
 
 <header class="top wrap">
   <div class="toprow">
-    <h1 id="ttl">Today</h1>
+    <h1 style="flex:1;min-width:0"><button id="ttl" type="button" aria-label="Rename"><span id="ttlT">Rasha's calendar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></h1>
     <button class="pill" id="themeBtn" type="button"></button>
-    <button class="pill" id="expBtn" type="button">Phone calendar</button>
+    <button class="pill" id="expBtn" type="button" aria-label="Add to phone calendar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span>Phone calendar</span></button>
   </div>
   <p id="note" hidden></p>
 </header>
@@ -153,17 +167,23 @@ textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospa
 <dialog id="itemDlg">
   <form id="itemF" method="dialog">
     <h2 id="itemH">New item</h2>
-    <label class="f">What<input id="iTitle" required maxlength="120"></label>
     <label class="f">Category<select id="iCat"></select></label>
+    <label class="f"><span id="iTitleL">What</span><input id="iTitle" required maxlength="120"></label>
+    <label class="f" id="iSubW"><span id="iSubL">Note</span><input id="iSub" maxlength="120" list="iSubList"></label>
+    <datalist id="iSubList"></datalist>
     <div class="two">
       <label class="f">Date (first day)<input id="iDate" type="date" required></label>
       <label class="f">Repeat<select id="iRep">
         <option value="none">Just once</option><option value="daily">Every day</option>
         <option value="weekdays">Weekdays</option><option value="weekly">Every week</option></select></label>
     </div>
-    <label class="f">Minutes (optional)<input id="iMin" type="number" min="0" max="1440" inputmode="numeric"></label>
     <div class="two">
-      <label class="f">Time (optional)<input id="iTime" type="time"></label>
+      <label class="f">From<input id="iTime" type="time"></label>
+      <label class="f">To<input id="iTo" type="time"></label>
+    </div>
+    <p class="sum" id="iDur" style="margin:0" hidden></p>
+    <div class="two">
+      <label class="f" id="iMinW">Minutes, if no end time<input id="iMin" type="number" min="0" max="1440" inputmode="numeric"></label>
       <label class="f">Reminder<select id="iRem">
         <option value="">No reminder</option><option value="0">At the time</option><option value="5">5 min before</option>
         <option value="15">15 min before</option><option value="30">30 min before</option><option value="60">1 hour before</option></select></label>
@@ -182,6 +202,7 @@ textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospa
   <form id="catF" method="dialog">
     <h2 id="catH">New category</h2>
     <label class="f">Name<input id="cName" required maxlength="40" placeholder="e.g. Work, Reading, Gym"></label>
+    <label class="f">Type (sets the fields you fill in)<select id="cKind"></select></label>
     <div class="f" style="font-size:14px;font-weight:600;color:var(--soft)">Color</div>
     <div class="sw" id="cColors"></div>
     <div class="f" style="font-size:14px;font-weight:600;color:var(--soft)">Pin</div>
@@ -189,6 +210,17 @@ textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospa
     <div class="acts">
       <button type="button" class="btn danger small grow" id="cDel">Delete</button>
       <button type="button" class="btn ghost small" id="cCancel">Cancel</button>
+      <button type="submit" class="btn small">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="nameDlg">
+  <form id="nameF" method="dialog">
+    <h2>Name your planner</h2>
+    <label class="f">Shown at the top of the app<input id="nName" required maxlength="40" placeholder="Rasha's calendar"></label>
+    <div class="acts">
+      <button type="button" class="btn ghost small" id="nCancel">Cancel</button>
       <button type="submit" class="btn small">Save</button>
     </div>
   </form>
@@ -226,7 +258,7 @@ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s));
 const fmt=(s,o)=>parse(s).toLocaleDateString(undefined,o);
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
-const COLORS=['#2f6bff','#8b4dff','#ff4f9a','#ff6a3d','#f0a000','#18a864','#0bb0c4','#e0303a','#9a6b43','#5b6475'];
+const COLORS=['#8e2a4b','#c2185b','#ff4f9a','#8b4dff','#2f6bff','#0bb0c4','#18a864','#f0a000','#ff6a3d','#9a6b43','#5b6475'];
 const ICONS={
  flower:'<g fill="currentColor"><circle cx="12" cy="6.2" r="3.9"/><circle cx="17.5" cy="10.2" r="3.9"/><circle cx="15.4" cy="16.7" r="3.9"/><circle cx="8.6" cy="16.7" r="3.9"/><circle cx="6.5" cy="10.2" r="3.9"/></g><circle cx="12" cy="12" r="2.8" fill="#fff" opacity=".85"/>',
  fish:'<path fill="currentColor" d="M2.5 12c3-5 8.5-6.5 13-3.5L21 5v14l-5.5-3.5C11 18.5 5.5 17 2.5 12z"/><circle cx="7.5" cy="11" r="1.4" fill="#fff"/>',
@@ -239,7 +271,10 @@ const ICONS={
  drop:'<path fill="currentColor" d="M12 2.5s6.5 7.3 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 9.8 12 2.5 12 2.5z"/>',
  dumbbell:'<g fill="currentColor"><rect x="1.5" y="8" width="3" height="8" rx="1"/><rect x="4.5" y="6" width="3.5" height="12" rx="1"/><rect x="16" y="6" width="3.5" height="12" rx="1"/><rect x="19.5" y="8" width="3" height="8" rx="1"/><rect x="8" y="10.8" width="8" height="2.4"/></g>',
  case:'<path fill="currentColor" d="M3 8.5A2 2 0 0 1 5 6.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
- bolt:'<path fill="currentColor" d="M13.5 2L4 14h7l-1.5 8L20 10h-7z"/>'
+ bolt:'<path fill="currentColor" d="M13.5 2L4 14h7l-1.5 8L20 10h-7z"/>',
+ film:'<path fill="currentColor" d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path fill="currentColor" d="M3.2 7.6L19.6 3.2a1 1 0 0 1 1.2.7l.5 1.9L4.2 10.4z"/><path d="M8.5 6.2l2 2.6M13.5 4.9l2 2.6" stroke="#fff" stroke-width="1.6" opacity=".85"/>',
+ sparkle:'<path fill="currentColor" d="M12 2.5c.7 4.8 2.7 6.8 7.5 7.5-4.8.7-6.8 2.7-7.5 7.5-.7-4.8-2.7-6.8-7.5-7.5 4.8-.7 6.8-2.7 7.5-7.5z"/><path fill="currentColor" d="M19 15.5c.3 2 1.2 2.9 3.2 3.2-2 .3-2.9 1.2-3.2 3.2-.3-2-1.2-2.9-3.2-3.2 2-.3 2.9-1.2 3.2-3.2z"/>',
+ cap:'<path fill="currentColor" d="M12 4L1.5 9 12 14l8.5-4v6h2V9z"/><path fill="currentColor" d="M5.5 12.5v4c0 1.7 3 3 6.5 3s6.5-1.3 6.5-3v-4L12 15.6z"/>'
 };
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(String(c))?c:'#5b6475';
 const okIcon=k=>Object.hasOwn(ICONS,k)?k:'star';
@@ -247,6 +282,26 @@ const icon=(k,c,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" style="colo
 const isTime=t=>/^\d{2}:\d{2}$/.test(String(t||''));
 const hasRem=i=>isTime(i.time)&&Number.isFinite(i.remind)&&i.remind>=0;
 const REP={none:'Once',daily:'Every day',weekdays:'Weekdays',weekly:'Every week'};
+
+/* category types: each one names its own fields */
+const KINDS={
+  general:{label:'General',title:'What',tph:'e.g. Call the bank',sub:'Note',sph:'Optional details',subStat:''},
+  work:{label:'Work',title:'Task',tph:'e.g. Send the weekly report',sub:'Project or client',sph:'e.g. Website redesign',subStat:'By project'},
+  study:{label:'Studying',title:'What to study',tph:'e.g. Chapter 4 exercises',sub:'Subject',sph:'e.g. Math, Biology',subStat:'By subject'},
+  reading:{label:'Reading',title:'Reading goal',tph:'e.g. Read 10 minutes',sub:'Book',sph:'e.g. Atomic Habits',subStat:'By book'},
+  care:{label:'Self care',title:'Routine',tph:'e.g. Night skincare',sub:'Products or steps',sph:'e.g. Cleanser, serum, moisturizer',subStat:'By routine'},
+  movie:{label:'Watching',title:'Movie or series',tph:'e.g. Pride and Prejudice',sub:'Genre or platform',sph:'e.g. Romance · Netflix',subStat:'By title'}
+};
+const kindOf=c=>{
+  if(c&&Object.hasOwn(KINDS,c.kind))return c.kind;
+  const n=String(c?.name||'').toLowerCase();
+  return /stud|class|course|exam|uni/.test(n)?'study':/read|book/.test(n)?'reading':/work|job|office/.test(n)?'work':/care|skin|face|beauty|spa/.test(n)?'care':/movie|film|watch|series|tv/.test(n)?'movie':'general';
+};
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+/* minutes an item takes: from–to if both are set, else the minutes field */
+const dur=i=>isTime(i.time)&&isTime(i.to)?((toMin(i.to)-toMin(i.time)+1440)%1440):(Number(i.min)||0);
+const hm=m=>m<60?m+' min':Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':'');
+const range=i=>isTime(i.time)?(esc(i.time)+(isTime(i.to)?'–'+esc(i.to):'')):'';
 
 /* ---------- state + storage ---------- */
 const S={cats:{},items:{},done:{}};
@@ -291,7 +346,8 @@ const order=()=>{const m={};catList().forEach((c,k)=>m[c.id]=k);return m};
 /* ---------- views ---------- */
 function rowHTML(i,s){
   const c=S.cats[i.cat],d=isDone(i,s),fut=s>today(),missed=!d&&s<today();
-  const meta=[isTime(i.time)?`${esc(i.time)}${hasRem(i)?' 🔔':''}`:'',i.rep&&i.rep!=='none'?REP[i.rep]:'',i.min?i.min+' min':'',missed?'<span class="miss">Missed</span>':''].filter(Boolean).join(' · ');
+  const m=dur(i);
+  const meta=[i.sub?`<b style="font-weight:700">${esc(i.sub)}</b>`:'',isTime(i.time)?`${range(i)}${hasRem(i)?' 🔔':''}`:'',m?hm(m):'',i.rep&&i.rep!=='none'?REP[i.rep]:'',missed?'<span class="miss">Missed</span>':''].filter(Boolean).join(' · ');
   return `<div class="row"><button class="chk ${d?'on':''}" style="--c:${okColor(c.color)}" data-act="tog" data-id="${esc(i.id)}" data-day="${s}" ${fut?'disabled':''} aria-pressed="${d}" aria-label="${d?'Mark not done':'Mark done'}: ${esc(i.title)}"><span></span></button>
   <button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b>${meta?`<span class="meta">${meta}</span>`:''}</button></div>`;
 }
@@ -317,8 +373,9 @@ function vToday(){
   return h;
 }
 
+const DEFAULT_CATS=[['Work','#2f6bff','fish','work'],['Studying','#0bb0c4','cap','study'],['Reading','#8b4dff','flower','reading'],['Self care','#ff4f9a','sparkle','care'],['Watching','#f0a000','film','movie']];
 function emptyStart(){
-  const P=[['Work','#2f6bff','fish'],['Reading','#8b4dff','flower'],['Health','#18a864','heart'],['Home','#f0a000','sun']];
+  const P=[...DEFAULT_CATS,['Health','#18a864','heart','general'],['Home','#9a6b43','sun','general']];
   return `<div class="empty"><h2 style="margin-top:0">Start with a category</h2><p>Each category gets its own color and pin on the calendar. Tap one to add it, or make your own.</p>
   <div class="presets">${P.map(p=>`<button class="chip" style="--c:${p[1]}" data-act="preset" data-p="${esc(JSON.stringify(p))}">${icon(p[2],p[1])}${p[0]}</button>`).join('')}<button class="chip add" data-act="newcat">+ New category</button></div></div>`;
 }
@@ -339,7 +396,7 @@ function vLists(){
   if(habits.length){
     h+=`<h3>Habits · this week</h3>`+habits.map(i=>{
       const dots=days.map(d=>!occurs(i,d)?'<span style="opacity:.25">·</span>':d>t?'○':isDone(i,d)?`<span style="color:${okColor(c.color)}">●</span>`:d===t?'○':'<span class="miss">✕</span>').join(' ');
-      return `<div class="row"><button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${REP[i.rep]}${i.min?' · '+i.min+' min':''}</span></button><span aria-label="This week, Monday to Sunday" style="font-size:14px;white-space:nowrap">${dots}</span></div>`}).join('');
+      return `<div class="row"><button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${[i.sub?esc(i.sub):'',REP[i.rep],range(i),dur(i)?hm(dur(i)):''].filter(Boolean).join(' · ')}</span></button><span aria-label="This week, Monday to Sunday" style="font-size:14px;white-space:nowrap">${dots}</span></div>`}).join('');
   }
   const sec=(title,list,fn)=>list.length?`<h3>${title}</h3>`+list.map(fn).join(''):'';
   h+=sec('To do',todo,i=>rowWithDate(i));
@@ -352,7 +409,7 @@ function vLists(){
 function rowWithDate(i,miss){
   const c=S.cats[i.cat],d=isDone(i,i.date),fut=i.date>today();
   return `<div class="row"><button class="chk ${d?'on':''}" style="--c:${okColor(c.color)}" data-act="tog" data-id="${esc(i.id)}" data-day="${i.date}" ${fut?'disabled':''} aria-pressed="${d}" aria-label="${d?'Mark not done':'Mark done'}: ${esc(i.title)}"><span></span></button>
-  <button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${fmt(i.date,{weekday:'short',day:'numeric',month:'short'})}${i.min?' · '+i.min+' min':''}${miss?' · <span class="miss">Missed</span>':''}</span></button>${miss&&!i.redone?`<button class="btn ghost small" data-act="redo" data-id="${esc(i.id)}">Do today</button>`:''}</div>`;
+  <button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${[i.sub?esc(i.sub):'',fmt(i.date,{weekday:'short',day:'numeric',month:'short'}),range(i),dur(i)?hm(dur(i)):''].filter(Boolean).join(' · ')}${miss?' · <span class="miss">Missed</span>':''}</span></button>${miss&&!i.redone?`<button class="btn ghost small" data-act="redo" data-id="${esc(i.id)}">Do today</button>`:''}</div>`;
 }
 
 function vCal(){
@@ -377,21 +434,30 @@ function vCal(){
 
 function vStats(){
   const t=today(),wk=ui.week,days=[...Array(7)].map((_,k)=>addD(wk,k)),cats=catList(),items=itemList();
-  const per={};cats.forEach(c=>per[c.id]={c,done:0,miss:0,left:0,min:0});
-  const daily=days.map(s=>{let d=0,n=0,x=0;for(const i of items){if(!occurs(i,s))continue;n++;const p=per[i.cat];
-    if(isDone(i,s)){d++;p.done++;p.min+=Number(i.min)||0}else if(s<t){x++;p.miss++}else p.left++}return{s,d,n,x}});
+  const per={};cats.forEach(c=>per[c.id]={c,done:0,miss:0,left:0,min:0,subs:{}});
+  const daily=days.map(s=>{let d=0,n=0,x=0,m=0;for(const i of items){if(!occurs(i,s))continue;n++;const p=per[i.cat];
+    if(isDone(i,s)){d++;p.done++;const k=dur(i);p.min+=k;m+=k;
+      const key=kindOf(p.c)==='movie'?String(i.title).trim():String(i.sub||'').trim();
+      if(key){const o=p.subs[key]??={n:0,min:0};o.n++;o.min+=k}}
+    else if(s<t){x++;p.miss++}else p.left++}return{s,d,n,x,m}});
+  const MIN=daily.reduce((a,b)=>a+b.m,0);
   const D=daily.reduce((a,b)=>a+b.d,0),X=daily.reduce((a,b)=>a+b.x,0),L=daily.reduce((a,b)=>a+b.n,0)-D-X;
   const pct=D+X?Math.round(D/(D+X)*100):0;
   const rows=Object.values(per).filter(p=>p.done+p.miss+p.left).sort((a,b)=>b.done-a.done||b.min-a.min);
   const top=rows.find(p=>p.done);
   let h=`<div class="daynav"><button class="nb" data-act="wk" data-n="-7" aria-label="Previous week">‹</button><b>${fmt(wk,{day:'numeric',month:'short'})} – ${fmt(addD(wk,6),{day:'numeric',month:'short'})}</b><button class="nb" data-act="wk" data-n="7" aria-label="Next week">›</button></div>`;
+  const topT=[...rows].sort((a,b)=>b.min-a.min).find(p=>p.min);
   h+=`<div class="hero"><div class="big">${pct}%</div><div><b>${top?`Most worked on: ${esc(top.c.name)}`:'No finished items yet this week'}</b><div class="sum">${D} done · ${X} not done${L?` · ${L} still to come`:''}</div></div></div>`;
+  h+=`<div class="kpis"><div><b>${MIN?hm(MIN):'0 min'}</b><span>Time spent</span></div><div><b>${D}</b><span>Done</span></div><div><b>${topT?esc(topT.c.name):'–'}</b><span>Most time</span></div></div>`;
   if(rows.length){
     const max=Math.max(...rows.map(p=>p.done+p.miss+p.left),1);
-    h+=`<h2>By category</h2><div class="bars">${rows.map(p=>{const col=okColor(p.c.color);return `<div class="b"><div class="lab">${icon(p.c.icon,col)}<span>${esc(p.c.name)}</span><span>${p.done} done · ${p.miss} not done${p.min?` · ${p.min} min`:''}</span></div>
-    <div class="track" role="img" aria-label="${p.done} done, ${p.miss} not done, ${p.left} to come"><i style="width:${p.done/max*100}%;background:${col}"></i><i style="width:${p.miss/max*100}%;background:${col};opacity:.25"></i><i style="width:${p.left/max*100}%;background:var(--line)"></i></div></div>`}).join('')}</div>`;
+    h+=`<h2>By category</h2><div class="bars">${rows.map(p=>{const col=okColor(p.c.color),K=KINDS[kindOf(p.c)];
+      const subs=Object.entries(p.subs).sort((a,b)=>b[1].min-a[1].min||b[1].n-a[1].n).slice(0,5);
+      return `<div class="b"><div class="lab">${icon(p.c.icon,col)}<span>${esc(p.c.name)}</span><span>${p.done} done · ${p.miss} not done${p.min?` · ${hm(p.min)}`:''}</span></div>
+    <div class="track" role="img" aria-label="${p.done} done, ${p.miss} not done, ${p.left} to come"><i style="width:${p.done/max*100}%;background:${col}"></i><i style="width:${p.miss/max*100}%;background:${col};opacity:.25"></i><i style="width:${p.left/max*100}%;background:var(--line)"></i></div>
+    ${subs.length&&K.subStat?`<div class="subs"><div style="font-weight:700">${K.subStat}</div>${subs.map(([k,o])=>`<div><span>${esc(k)}</span><span>${o.min?hm(o.min):o.n+'×'}</span></div>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
   }
-  h+=`<h2>Day by day</h2><div class="week">${daily.map(d=>`<div><span class="sum">${fmt(d.s,{weekday:'short'})}</span><b>${d.n?`${d.d}/${d.n}`:'–'}</b>${d.x?`<span class="miss">${d.x} missed</span>`:'&nbsp;'}</div>`).join('')}</div>`;
+  h+=`<h2>Day by day</h2><div class="week">${daily.map(d=>`<div><span class="sum">${fmt(d.s,{weekday:'short'})}</span><b>${d.n?`${d.d}/${d.n}`:'–'}</b>${d.m?`<span class="sum">${hm(d.m)}</span><br>`:''}${d.x?`<span class="miss">${d.x} missed</span>`:'&nbsp;'}</div>`).join('')}</div>`;
   const missed=[];for(const s of days){if(s>=t)break;for(const i of items)if(occurs(i,s)&&!isDone(i,s))missed.push([i,s])}
   if(missed.length)h+=`<h3>Not done this week</h3>`+missed.map(([i,s])=>{const c=S.cats[i.cat];return `<div class="row">${icon(c.icon,c.color)}<div class="tt"><b>${esc(i.title)}</b><span class="meta">${fmt(s,{weekday:'long'})}</span></div></div>`}).join('');
   return h;
@@ -401,11 +467,11 @@ function vStats(){
 function render(){
   if(mode==='loading')return;
   document.querySelectorAll('nav.tabs button').forEach(b=>{if(b.dataset.tab===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  $('#ttl').textContent={today:'My day',lists:'Lists',cal:'Calendar',stats:'This week'}[ui.tab];
   $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='lists'?vLists():ui.tab==='cal'?vCal():vStats();
   const cats=catList();
   $('#quick').hidden=!(ui.tab==='today'&&cats.length);
   if(!ui.qcat||!S.cats[ui.qcat])ui.qcat=cats[0]?.id||null;
+  if(ui.qcat){const K=KINDS[kindOf(S.cats[ui.qcat])];$('#qin').placeholder=`Add ${K.title.toLowerCase()}, e.g. ${K.tph.replace(/^e\.g\. /,'')}`}
   $('#qcats').innerHTML=cats.map(c=>`<button type="button" class="chip ${c.id===ui.qcat?'sel':''}" style="--c:${okColor(c.color)}" data-act="qcat" data-id="${esc(c.id)}">${icon(c.icon,c.color)}${esc(c.name)}</button>`).join('');
 }
 
@@ -414,21 +480,43 @@ let editId=null,catEdit=null,armed=null;
 function openItem(id,preset={}){
   editId=id;const i=id?S.items[id]:{title:'',cat:preset.cat||ui.qcat,date:preset.date||ui.day,rep:'none',min:''};
   $('#itemH').textContent=id?'Edit item':'New item';
-  $('#iTitle').value=i.title||preset.title||'';
+  $('#iTitle').value=i.title||preset.title||'';$('#iSub').value=i.sub||'';
   $('#iCat').innerHTML=catList().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-  $('#iCat').value=i.cat;$('#iDate').value=i.date;$('#iRep').value=i.rep||'none';$('#iMin').value=i.min||'';
-  $('#iTime').value=isTime(i.time)?i.time:'';$('#iRem').value=i.remind==null||i.remind===''?'':String(i.remind);$('#iRemNote').hidden=true;
+  $('#iCat').value=i.cat;$('#iDate').value=i.date;$('#iRep').value=i.rep||'none';
+  $('#iTime').value=isTime(i.time)?i.time:'';$('#iTo').value=isTime(i.to)?i.to:'';
+  $('#iMin').value=isTime(i.to)?'':(i.min||'');
+  $('#iRem').value=i.remind==null||i.remind===''?'':String(i.remind);$('#iRemNote').hidden=true;
+  kindFields();durNote();
   $('#iDel').hidden=!id;$('#iStop').hidden=!(id&&i.rep&&i.rep!=='none'&&!(i.end&&i.end<today()));
   disarm();$('#itemDlg').showModal();
 }
+/* labels, hints and suggestions follow the category's type */
+function kindFields(){
+  const cid=$('#iCat').value,K=KINDS[kindOf(S.cats[cid])];
+  $('#iTitleL').textContent=K.title;$('#iTitle').placeholder=K.tph;
+  $('#iSubL').textContent=K.sub;$('#iSub').placeholder=K.sph;
+  const seen=[...new Set(itemList().filter(i=>i.cat===cid&&i.sub).map(i=>String(i.sub)))].slice(0,40);
+  $('#iSubList').innerHTML=seen.map(s=>`<option value="${esc(s)}"></option>`).join('');
+}
+function durNote(){
+  const f=$('#iTime').value,t=$('#iTo').value,n=$('#iDur');
+  $('#iMinW').hidden=!!(f&&t);
+  if(f&&t){n.textContent='Duration: '+hm(dur({time:f,to:t}))+(toMin(t)<toMin(f)?' (ends after midnight)':'');n.hidden=false}
+  else if(t&&!f){n.textContent='Add a start time too.';n.hidden=false}
+  else n.hidden=true;
+}
+$('#iCat').addEventListener('change',kindFields);
+$('#iTime').addEventListener('input',durNote);$('#iTo').addEventListener('input',durNote);
 function disarm(){armed=null;$('#iDel').textContent='Delete';$('#cDel').textContent='Delete'}
 $('#itemF').addEventListener('submit',e=>{
   e.preventDefault();
   const title=$('#iTitle').value.trim();if(!title)return;
   const old=editId?S.items[editId]:{};
-  const time=$('#iTime').value,rem=$('#iRem').value;
+  const time=$('#iTime').value,to=$('#iTo').value,rem=$('#iRem').value;
   if(rem!==''&&!time){$('#iRemNote').hidden=false;$('#iTime').focus();return}
-  const data={...old,title,cat:$('#iCat').value,date:$('#iDate').value||ui.day,rep:$('#iRep').value,min:Number($('#iMin').value)||0,time:time||'',remind:rem===''?null:Number(rem)};
+  if(to&&!time){$('#iTime').focus();return}
+  const data={...old,title,sub:$('#iSub').value.trim(),cat:$('#iCat').value,date:$('#iDate').value||ui.day,rep:$('#iRep').value,
+    time:time||'',to:to||'',min:time&&to?dur({time,to}):(Number($('#iMin').value)||0),remind:rem===''?null:Number(rem)};
   if(data.rep==='none')delete data.end;
   if(!old.created)data.created=new Date().toISOString();
   put('items',editId||uid('i'),data);$('#itemDlg').close();setTimeout(checkReminders,800);
@@ -441,8 +529,9 @@ $('#iDel').onclick=()=>{
 };
 
 function openCat(id){
-  catEdit=id;const c=id?S.cats[id]:{name:'',color:COLORS[catList().length%COLORS.length],icon:Object.keys(ICONS)[catList().length%12]};
+  catEdit=id;const c=id?S.cats[id]:{name:'',color:COLORS[catList().length%COLORS.length],icon:Object.keys(ICONS)[catList().length%Object.keys(ICONS).length],kind:'general'};
   $('#catH').textContent=id?'Edit category':'New category';$('#cName').value=c.name||'';
+  $('#cKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v.label} · ${v.sub}</option>`).join('');$('#cKind').value=kindOf(c);
   $('#cColors').innerHTML=COLORS.map(k=>`<label><input type="radio" name="col" value="${k}" ${k===okColor(c.color)?'checked':''} aria-label="Color ${k}"><span style="background:${k}"></span></label>`).join('');
   $('#cIcons').innerHTML=Object.keys(ICONS).map(k=>`<label><input type="radio" name="ico" value="${k}" ${k===okIcon(c.icon)?'checked':''} aria-label="${k}"><span>${icon(k,c.color)}</span></label>`).join('');
   $('#cDel').hidden=!id;disarm();$('#catDlg').showModal();
@@ -453,7 +542,7 @@ $('#catF').addEventListener('submit',e=>{
   const old=catEdit?S.cats[catEdit]:{order:catList().length};
   const id=catEdit||uid('c');
   ui.cat=id;ui.qcat=id;
-  put('cats',id,{...old,name,color:$('#cColors input:checked')?.value||COLORS[0],icon:$('#cIcons input:checked')?.value||'star'});
+  put('cats',id,{...old,name,kind:$('#cKind').value,color:$('#cColors input:checked')?.value||COLORS[0],icon:$('#cIcons input:checked')?.value||'star'});
   ui.cat=id;ui.qcat=id;$('#catDlg').close();
 });
 $('#cCancel').onclick=()=>$('#catDlg').close();
@@ -475,11 +564,11 @@ function buildICS(){
     L.push('BEGIN:VEVENT','UID:'+i.id+'@pins-planner','DTSTAMP:'+st);
     if(isTime(i.time)){
       const [h,mi]=i.time.split(':').map(Number),a=parse(i.date);a.setHours(h,mi,0,0);
-      const b=new Date(a.getTime()+Math.max(Number(i.min)||0,15)*60000);
+      const b=new Date(a.getTime()+Math.max(dur(i),15)*60000);
       const loc=x=>ymd(x).replace(/-/g,'')+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
       L.push('DTSTART:'+loc(a),'DTEND:'+loc(b));
     }else L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+addD(i.date,1).replace(/-/g,''));
-    L.push('SUMMARY:'+icsEsc(`${c.name}: ${i.title}${i.min?` (${i.min} min)`:''}`),'CATEGORIES:'+icsEsc(c.name),'TRANSP:TRANSPARENT');
+    L.push('SUMMARY:'+icsEsc(`${c.name}: ${i.title}${i.sub?` · ${i.sub}`:''}${!isTime(i.to)&&dur(i)?` (${hm(dur(i))})`:''}`),'CATEGORIES:'+icsEsc(c.name),'TRANSP:TRANSPARENT');
     const until=i.end?';UNTIL='+i.end.replace(/-/g,''):'';
     if(i.rep==='daily')L.push('RRULE:FREQ=DAILY'+until);
     if(i.rep==='weekdays')L.push('RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'+until);
@@ -525,11 +614,19 @@ function applyTheme(){
   const b=$('#themeBtn');b.innerHTML=TICON[theme]+'<span>'+TNAME[theme]+'</span>';
   b.setAttribute('aria-label','Theme: '+TNAME[theme]+'. Tap to change.');
   const dark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=dark?'#121119':'#ffffff';m.removeAttribute('media')});
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=dark?'#170f13':'#fffafb';m.removeAttribute('media')});
 }
 $('#themeBtn').onclick=()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];try{localStorage.setItem('pins-theme',theme)}catch(e){}applyTheme()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(theme==='auto')applyTheme()});
 applyTheme();
+
+/* ---------- planner name (shown at the top, editable) ---------- */
+let appName="Rasha's calendar";try{const n=localStorage.getItem('pins-name');if(n&&n.trim())appName=n.trim().slice(0,40)}catch(e){}
+function applyName(){$('#ttlT').textContent=appName;document.title=appName;$('#ttl').setAttribute('aria-label',appName+'. Tap to rename.')}
+$('#ttl').onclick=()=>{$('#nName').value=appName;$('#nameDlg').showModal();$('#nName').select()};
+$('#nCancel').onclick=()=>$('#nameDlg').close();
+$('#nameF').addEventListener('submit',e=>{e.preventDefault();const v=$('#nName').value.trim();if(!v)return;appName=v.slice(0,40);try{localStorage.setItem('pins-name',appName)}catch(x){}applyName();$('#nameDlg').close()});
+applyName();
 
 /* ---------- toast ---------- */
 let tt;
@@ -553,8 +650,8 @@ document.addEventListener('click',e=>{
   else if(a==='newcat')openCat(null);
   else if(a==='editcat')openCat(id);
   else if(a==='new')openItem(null,{cat:b.dataset.cat,date:today()});
-  else if(a==='preset'){const p=JSON.parse(b.dataset.p);const nid=uid('c');ui.cat=nid;ui.qcat=nid;put('cats',nid,{name:p[0],color:p[1],icon:p[2],order:catList().length})}
-  else if(a==='redo'){const i=S.items[id];if(!i)return;put('items',id,{...i,redone:true});put('items',uid('i'),{title:i.title,cat:i.cat,date:today(),rep:'none',min:i.min||0,created:new Date().toISOString()});toast('Added to today. The missed one still counts as not done.')}
+  else if(a==='preset'){const p=JSON.parse(b.dataset.p);const nid=uid('c');ui.cat=nid;ui.qcat=nid;put('cats',nid,{name:p[0],color:p[1],icon:p[2],kind:p[3]||'general',order:catList().length})}
+  else if(a==='redo'){const i=S.items[id];if(!i)return;put('items',id,{...i,redone:true});put('items',uid('i'),{title:i.title,sub:i.sub||'',cat:i.cat,date:today(),rep:'none',time:i.time||'',to:i.to||'',min:i.min||0,created:new Date().toISOString()});toast('Added to today. The missed one still counts as not done.')}
 });
 $('#qf').addEventListener('submit',e=>{
   e.preventDefault();const v=$('#qin').value.trim();if(!v||!ui.qcat)return;
@@ -586,9 +683,22 @@ setInterval(checkReminders,30000);setTimeout(checkReminders,3000);
 let lastToday=today();
 setInterval(()=>{const t=today();if(t!==lastToday){if(ui.day===lastToday)ui.day=t;lastToday=t;render()}},60000);
 
+/* add the starter tabs once per device: on a fresh start all five,
+   on an existing planner only the types it doesn't have yet */
+function addDefaults(){
+  try{if(localStorage.getItem('pins-defaults-v2'))return}catch(e){return}
+  const have=new Set(catList().map(kindOf));let n=catList().length;
+  for(const [name,color,ic,kind] of DEFAULT_CATS){
+    if(have.has(kind))continue;
+    S.cats[uid('c')]={name,color,icon:ic,kind,order:n++};
+  }
+  saveLocal();
+  try{localStorage.setItem('pins-defaults-v2','1')}catch(e){}
+}
+
 /* ---------- boot ---------- */
 async function boot(){
-  if(!window.claude?.use){mode='local';loadLocal();note('Saved on this device only.');render();return}
+  if(!window.claude?.use){mode='local';loadLocal();addDefaults();note('Saved on this device only.');render();return}
   const slow=setTimeout(()=>{$('#view').innerHTML='<p class="sum">Still connecting to your saved planner…</p>'},4000);
   db=await window.claude.use('db').catch(()=>null);
   clearTimeout(slow);

@@ -8,8 +8,11 @@ Built as a single-file web app (no framework, no build step). On iPhone you add 
 
 ## Features
 
-- **Categories as tabs.** Create, rename, recolor and delete categories (Work, Reading, Health…), each with one of 10 colors and 12 pin icons.
-- **Tasks and habits.** One-time tasks, or repeating habits (every day, weekdays, weekly), with optional minutes, time and reminder.
+- **Your planner's name at the top.** Tap it to rename (e.g. "Rasha's calendar").
+- **Categories as tabs.** Starts with Work, Studying, Reading, Self care and Watching. Create, rename, recolor and delete categories, each with one of 11 colors and 15 pin icons.
+- **Fields that fit each tab.** Every category has a type that sets its fields: Studying asks for the *subject*, Reading the *book*, Work the *project*, Self care the *products or steps*, Watching the *genre or platform*. Suggestions come from what you entered before.
+- **Tasks and habits.** One-time tasks, or repeating habits (every day, weekdays, weekly), with a from–to time (duration worked out for you) and a reminder.
+- **Time-based stats.** Time spent per week, per category and per day, plus breakdowns by subject, book, project or movie title.
 - **Honest tracking.** Anything not ticked by the end of its day is counted as missed. "Do today" brings a missed task back without erasing the miss.
 - **Archive.** Finished tasks stay in each category's archive. Stopped habits keep their history.
 - **Pinned calendar.** Each day shows a pin per category. A bright pin means everything in that category was done; a faded pin means something was missed.
@@ -53,8 +56,8 @@ npx serve .
 ## How the data model works
 
 ```
-cats/{id}   { name, color, icon, order }
-items/{id}  { title, cat, date, rep: none|daily|weekdays|weekly, end?, min, time, remind }
+cats/{id}   { name, color, icon, order, kind }
+items/{id}  { title, sub, cat, date, rep: none|daily|weekdays|weekly, end?, time, to, min, remind }
 done/{date} { ids: { [itemId]: true|false } }
 ```
 
