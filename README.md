@@ -16,7 +16,9 @@ Built as a single-file web app (no framework, no build step). On iPhone you add 
 - **Weekly stats.** Completion rate, the category you worked on most, minutes per category, a day-by-day breakdown and a list of what wasn't done.
 - **Reminders.** An in-app banner while the app is open, plus alarms in the calendar export so iPhone Calendar notifies you even when the app is closed.
 - **Phone calendar export.** Generates an `.ics` file (RFC 5545) with repeating events (`RRULE`) and alarms (`VALARM`).
-- **Undo, dark mode, safe-area support** for notched iPhones.
+- **Light, dark or auto theme.** A switch in the header; Auto follows the phone's setting. The choice is remembered.
+- **Home Screen app icon.** A burgundy icon with a calendar and a small flower, plus a web app manifest for iPhone and Android.
+- **Undo and safe-area support** for notched iPhones.
 
 ## Tech stack
 
