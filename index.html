@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Pins planner: daily tasks and habits in colored categories, a pinned month calendar, honest weekly stats and iPhone calendar reminders.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pins">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121119" media="(prefers-color-scheme: dark)">
+<title>Pins planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121119);--ink:light-dark(#1b1a26,#f1f0f7);--soft:light-dark(#6b6980,#a3a1b8);
+--card:light-dark(#f4f3f9,#1d1b28);--line:light-dark(#e4e2ee,#2c2a3a);--acc:light-dark(#cf3415,#ff7a5c);--ok:#18a864}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:6px}
+.toprow{display:flex;align-items:center;gap:12px}
+.toprow h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;flex:1;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
+#note{font-size:13px;color:var(--soft);margin:4px 0 0}
+main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+h2{font-size:20px;margin:22px 0 8px;font-weight:800;display:flex;align-items:center;gap:8px}
+h3{font-size:13px;color:var(--soft);font-weight:700;margin:18px 0 6px}
+.ic{width:22px;height:22px;flex:none;display:inline-block}
+.daynav{display:flex;align-items:center;gap:6px;margin-top:8px}
+.daynav b{flex:1;text-align:center;font-size:18px}
+.nb{width:44px;border-radius:12px;background:var(--card);font-size:20px;font-weight:700}
+.prog{height:10px;border-radius:9px;background:var(--card);overflow:hidden;margin:12px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.sum{font-size:14px;color:var(--soft)}
+.row{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.chk{width:44px;height:44px;flex:none;display:grid;place-items:center}
+.chk span{width:28px;height:28px;border-radius:9px;border:3px solid var(--c);display:grid;place-items:center;transition:background .15s}
+.chk.on span{background:var(--c)}
+.chk.on span::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.chk:disabled{opacity:.35;cursor:default}
+.tt{flex:1;text-align:left;padding:4px 0;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.tt b{font-weight:600;overflow-wrap:anywhere}
+.on+.tt b{text-decoration:line-through;color:var(--soft)}
+.meta{font-size:13px;color:var(--soft)}
+.miss{color:var(--acc);font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;border:2px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
+.chip.sel{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent)}
+.chip.add{border-style:dashed;color:var(--soft)}
+.btn{padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.danger{background:var(--acc);color:#fff}
+.small{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.empty{background:var(--card);border-radius:18px;padding:22px;margin-top:16px}
+.empty p{margin:0 0 12px;color:var(--soft)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.cal .wd{font-size:12px;color:var(--soft);text-align:center;font-weight:700}
+.cell{min-height:74px;border-radius:12px;background:var(--card);padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cell.out{background:none}
+.cell.now{box-shadow:inset 0 0 0 2px var(--acc)}
+.cell .n{font-size:13px;font-weight:700}
+.pins{display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
+.pins .ic{width:18px;height:18px}
+.pin-miss{opacity:.3;filter:grayscale(.6)}
+.pin-fut{opacity:.55}
+/* stats */
+.hero{background:var(--card);border-radius:20px;padding:18px;margin-top:10px;display:flex;gap:16px;align-items:center}
+.big{font-size:48px;font-weight:800;line-height:1}
+.bars .b{margin:12px 0}
+.bars .lab{display:flex;align-items:center;gap:8px;font-weight:600}
+.bars .lab span:last-child{margin-left:auto;font-size:14px;color:var(--soft);font-weight:600}
+.track{height:14px;border-radius:8px;background:var(--card);overflow:hidden;display:flex;margin-top:5px}
+.track i{display:block;height:100%}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.week div{background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px}
+.week b{display:block;font-size:17px}
+/* quick add + nav */
+#quick{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);padding-block:8px}
+#quick form{display:flex;gap:8px}
+#quick input{flex:1;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+#qcats .chip{min-height:34px;font-size:13px;padding:0 10px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs button{height:62px;font-size:13px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current=page]{color:var(--ink)}
+dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0007}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog h2{margin:0}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+label.f input,label.f select,textarea{height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw label{position:relative}
+.sw input{position:absolute;opacity:0;inset:0}
+.sw span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:3px solid transparent;background:var(--card)}
+.sw input:checked+span{border-color:var(--ink)}
+.sw input:focus-visible+span{outline:3px solid var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts .grow{margin-right:auto}
+textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospace}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;max-width:calc(100vw - 32px);z-index:5}
+#toast button{color:var(--acc);font-weight:800;padding:0 10px}
+#remBar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);max-width:520px;margin:0 auto;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0004;z-index:6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="toprow">
+    <h1 id="ttl">Today</h1>
+    <button class="pill" id="expBtn" type="button">Phone calendar</button>
+  </div>
+  <p id="note" hidden></p>
+</header>
+
+<main class="wrap" id="view"><p class="sum">Loading your planner…</p></main>
+
+<div id="quick">
+  <div class="wrap">
+    <div class="chips" id="qcats"></div>
+    <form id="qf" autocomplete="off">
+      <input id="qin" placeholder="Add a task for this day…" aria-label="New task">
+      <button class="btn" type="submit">Add</button>
+      <button class="btn ghost" type="button" id="qmore" aria-label="More options">…</button>
+    </form>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Today</button>
+  <button data-tab="lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Lists</button>
+  <button data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+  <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</button>
+</nav>
+
+<dialog id="itemDlg">
+  <form id="itemF" method="dialog">
+    <h2 id="itemH">New item</h2>
+    <label class="f">What<input id="iTitle" required maxlength="120"></label>
+    <label class="f">Category<select id="iCat"></select></label>
+    <div class="two">
+      <label class="f">Date (first day)<input id="iDate" type="date" required></label>
+      <label class="f">Repeat<select id="iRep">
+        <option value="none">Just once</option><option value="daily">Every day</option>
+        <option value="weekdays">Weekdays</option><option value="weekly">Every week</option></select></label>
+    </div>
+    <label class="f">Minutes (optional)<input id="iMin" type="number" min="0" max="1440" inputmode="numeric"></label>
+    <div class="two">
+      <label class="f">Time (optional)<input id="iTime" type="time"></label>
+      <label class="f">Reminder<select id="iRem">
+        <option value="">No reminder</option><option value="0">At the time</option><option value="5">5 min before</option>
+        <option value="15">15 min before</option><option value="30">30 min before</option><option value="60">1 hour before</option></select></label>
+    </div>
+    <p class="sum" id="iRemNote" style="margin:0" hidden>Pick a time for the reminder.</p>
+    <div class="acts">
+      <button type="button" class="btn danger small grow" id="iDel">Delete</button>
+      <button type="button" class="btn ghost small" id="iStop">Stop repeating</button>
+      <button type="button" class="btn ghost small" value="cancel" id="iCancel">Cancel</button>
+      <button type="submit" class="btn small" id="iSave">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="catDlg">
+  <form id="catF" method="dialog">
+    <h2 id="catH">New category</h2>
+    <label class="f">Name<input id="cName" required maxlength="40" placeholder="e.g. Work, Reading, Gym"></label>
+    <div class="f" style="font-size:14px;font-weight:600;color:var(--soft)">Color</div>
+    <div class="sw" id="cColors"></div>
+    <div class="f" style="font-size:14px;font-weight:600;color:var(--soft)">Pin</div>
+    <div class="sw" id="cIcons"></div>
+    <div class="acts">
+      <button type="button" class="btn danger small grow" id="cDel">Delete</button>
+      <button type="button" class="btn ghost small" id="cCancel">Cancel</button>
+      <button type="submit" class="btn small">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="expDlg">
+  <form method="dialog">
+    <h2>Add to your iPhone calendar</h2>
+    <p class="sum" style="margin:0">This makes a calendar file with every task and habit, each named with its category. On iPhone, open it and choose “Add All” to put them in Calendar. Repeating habits come in as repeating events. Items with a reminder bring their alert with them, so your iPhone will notify you even when this app is closed. Export again after big changes; events with the same item update rather than duplicate.</p>
+    <p class="sum" id="expMsg" style="margin:0" hidden></p>
+    <textarea id="expTxt" readonly hidden aria-label="Calendar file text"></textarea>
+    <div class="acts">
+      <button type="button" class="btn ghost small" id="expCopy" hidden>Copy text</button>
+      <button type="button" class="btn ghost small" id="expClose">Close</button>
+      <button type="button" class="btn small" id="expGo">Save .ics file</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="remBar" role="alert" hidden><div style="flex:1"><b id="remT"></b><div class="sum" id="remW"></div></div><button type="button" class="btn small" id="remDone">Done</button><button type="button" class="btn ghost small" id="remX" aria-label="Dismiss reminder">Later</button></div>
+<div id="toast" hidden><span id="toastT"></span><button type="button" id="toastU">Undo</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const dow=s=>parse(s).getDay();
+const today=()=>ymd(new Date());
+const monday=s=>addD(s,-((dow(s)+6)%7));
+const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s));
+const fmt=(s,o)=>parse(s).toLocaleDateString(undefined,o);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+const COLORS=['#2f6bff','#8b4dff','#ff4f9a','#ff6a3d','#f0a000','#18a864','#0bb0c4','#e0303a','#9a6b43','#5b6475'];
+const ICONS={
+ flower:'<g fill="currentColor"><circle cx="12" cy="6.2" r="3.9"/><circle cx="17.5" cy="10.2" r="3.9"/><circle cx="15.4" cy="16.7" r="3.9"/><circle cx="8.6" cy="16.7" r="3.9"/><circle cx="6.5" cy="10.2" r="3.9"/></g><circle cx="12" cy="12" r="2.8" fill="#fff" opacity=".85"/>',
+ fish:'<path fill="currentColor" d="M2.5 12c3-5 8.5-6.5 13-3.5L21 5v14l-5.5-3.5C11 18.5 5.5 17 2.5 12z"/><circle cx="7.5" cy="11" r="1.4" fill="#fff"/>',
+ star:'<path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/>',
+ heart:'<path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.8 8 3.2 4 7 4c2.2 0 3.8 1.3 5 3 1.2-1.7 2.8-3 5-3 3.8 0 6.2 4 4.6 7.7C19.5 16.4 12 21 12 21z"/>',
+ leaf:'<path fill="currentColor" d="M4 20C4 10 10 3.5 21 3.5 21 14 15 20 4 20z"/><path d="M4 20L14 10" stroke="#fff" stroke-width="1.6" opacity=".8"/>',
+ book:'<path fill="currentColor" d="M3 5c3-1.5 6-1.5 8.5.5V20C9 18 6 18 3 19.5zM21 5c-3-1.5-6-1.5-8.5.5V20c2.5-2 5.5-2 8.5-.5z"/>',
+ sun:'<circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>',
+ moon:'<path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/>',
+ drop:'<path fill="currentColor" d="M12 2.5s6.5 7.3 6.5 11.7a6.5 6.5 0 0 1-13 0C5.5 9.8 12 2.5 12 2.5z"/>',
+ dumbbell:'<g fill="currentColor"><rect x="1.5" y="8" width="3" height="8" rx="1"/><rect x="4.5" y="6" width="3.5" height="12" rx="1"/><rect x="16" y="6" width="3.5" height="12" rx="1"/><rect x="19.5" y="8" width="3" height="8" rx="1"/><rect x="8" y="10.8" width="8" height="2.4"/></g>',
+ case:'<path fill="currentColor" d="M3 8.5A2 2 0 0 1 5 6.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+ bolt:'<path fill="currentColor" d="M13.5 2L4 14h7l-1.5 8L20 10h-7z"/>'
+};
+const okColor=c=>/^#[0-9a-f]{6}$/i.test(String(c))?c:'#5b6475';
+const okIcon=k=>Object.hasOwn(ICONS,k)?k:'star';
+const icon=(k,c,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" style="color:${okColor(c)}" aria-hidden="true">${ICONS[okIcon(k)]}</svg>`;
+const isTime=t=>/^\d{2}:\d{2}$/.test(String(t||''));
+const hasRem=i=>isTime(i.time)&&Number.isFinite(i.remind)&&i.remind>=0;
+const REP={none:'Once',daily:'Every day',weekdays:'Weekdays',weekly:'Every week'};
+
+/* ---------- state + storage ---------- */
+const S={cats:{},items:{},done:{}};
+const ui={tab:'today',day:today(),cat:null,month:today().slice(0,7),week:monday(today()),qcat:null};
+try{const t=localStorage.getItem('pins-tab');if(['today','lists','cal','stats'].includes(t))ui.tab=t}catch(e){}
+let db=null,mode='loading',lastDel=null;
+const LS='pins-data-v1';
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const loadLocal=()=>{try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){S.cats=o.cats||{};S.items=o.items||{};S.done=o.done||{}}}catch(e){}};
+const note=t=>{const n=$('#note');n.textContent=t||'';n.hidden=!t};
+
+async function put(col,id,data){
+  if(db){try{await db.doc(col+'/'+id).set(data)}catch(e){fail(e)}}
+  else{S[col][id]=data;saveLocal();render()}
+}
+async function del(col,id){
+  if(db){try{await db.doc(col+'/'+id).delete()}catch(e){fail(e)}}
+  else{delete S[col][id];saveLocal();render()}
+}
+async function mark(date,id,val){
+  if(db){
+    const r=db.doc('done/'+date);
+    try{await r.update({ids:{[id]:val}})}
+    catch(e){if(e&&e.code==='invalid_argument'){try{await r.set({ids:{[id]:val}})}catch(e2){fail(e2)}}else fail(e)}
+  }else{(S.done[date]??={})[id]=val;saveLocal();render()}
+}
+const fail=e=>note(e&&e.code==='quota_exceeded'?'Storage is full: delete some old items.':'Could not save that change. Check your connection and try again.');
+
+/* ---------- logic ---------- */
+const catList=()=>Object.entries(S.cats).map(([id,c])=>({id,...c})).sort((a,b)=>(a.order??0)-(b.order??0)||String(a.name).localeCompare(b.name));
+const itemList=()=>Object.entries(S.items).map(([id,i])=>({id,...i})).filter(i=>S.cats[i.cat]&&isDate(i.date));
+function occurs(i,s){
+  if(s<i.date)return false;
+  if(i.end&&s>i.end)return false;
+  switch(i.rep){case 'daily':return true;case 'weekdays':{const w=dow(s);return w>0&&w<6}
+    case 'weekly':return dow(s)===dow(i.date);default:return s===i.date}
+}
+const isDone=(i,s)=>!!(S.done[s]&&S.done[s][i.id]===true);
+const on=s=>itemList().filter(i=>occurs(i,s));
+const order=()=>{const m={};catList().forEach((c,k)=>m[c.id]=k);return m};
+
+/* ---------- views ---------- */
+function rowHTML(i,s){
+  const c=S.cats[i.cat],d=isDone(i,s),fut=s>today(),missed=!d&&s<today();
+  const meta=[isTime(i.time)?`${esc(i.time)}${hasRem(i)?' 🔔':''}`:'',i.rep&&i.rep!=='none'?REP[i.rep]:'',i.min?i.min+' min':'',missed?'<span class="miss">Missed</span>':''].filter(Boolean).join(' · ');
+  return `<div class="row"><button class="chk ${d?'on':''}" style="--c:${okColor(c.color)}" data-act="tog" data-id="${esc(i.id)}" data-day="${s}" ${fut?'disabled':''} aria-pressed="${d}" aria-label="${d?'Mark not done':'Mark done'}: ${esc(i.title)}"><span></span></button>
+  <button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b>${meta?`<span class="meta">${meta}</span>`:''}</button></div>`;
+}
+
+function vToday(){
+  const s=ui.day,t=today(),cats=catList();
+  if(!cats.length)return emptyStart();
+  const occ=on(s),done=occ.filter(i=>isDone(i,s)).length,pct=occ.length?Math.round(done/occ.length*100):0;
+  const label=s===t?'Today':s===addD(t,-1)?'Yesterday':s===addD(t,1)?'Tomorrow':fmt(s,{weekday:'long'});
+  let h=`<div class="daynav"><button class="nb" data-act="day" data-n="-1" aria-label="Previous day">‹</button><b>${label}<br><span class="sum">${fmt(s,{day:'numeric',month:'long',year:'numeric'})}</span></b><button class="nb" data-act="day" data-n="1" aria-label="Next day">›</button></div>`;
+  if(s!==t)h+=`<p style="text-align:center;margin:6px 0 0"><button class="btn ghost small" data-act="gotoday">Back to today</button></p>`;
+  h+=`<div class="prog"><i style="width:${pct}%"></i></div><div class="sum">${occ.length?`${done} of ${occ.length} done${s<t&&done<occ.length?` · ${occ.length-done} counted as not done`:''}`:'Nothing planned for this day yet. Add something below.'}</div>`;
+  for(const c of cats){
+    const list=occ.filter(i=>i.cat===c.id).sort((a,b)=>(isTime(a.time)?a.time:'99').localeCompare(isTime(b.time)?b.time:'99'));if(!list.length)continue;
+    h+=`<h2>${icon(c.icon,c.color)}${esc(c.name)}</h2>`+list.map(i=>rowHTML(i,s)).join('');
+  }
+  if(s===t){
+    const missed=itemList().filter(i=>i.rep==='none'&&i.date<t&&i.date>=addD(t,-14)&&!isDone(i,i.date)&&!i.redone);
+    if(missed.length){
+      h+=`<h3>Missed in the last two weeks (stays counted as not done)</h3>`+missed.sort((a,b)=>b.date.localeCompare(a.date)).map(i=>{const c=S.cats[i.cat];return `<div class="row">${icon(c.icon,c.color)}<div class="tt"><b>${esc(i.title)}</b><span class="meta">${fmt(i.date,{weekday:'short',day:'numeric',month:'short'})}</span></div><button class="btn ghost small" data-act="redo" data-id="${esc(i.id)}">Do today</button></div>`}).join('');
+    }
+  }
+  return h;
+}
+
+function emptyStart(){
+  const P=[['Work','#2f6bff','fish'],['Reading','#8b4dff','flower'],['Health','#18a864','heart'],['Home','#f0a000','sun']];
+  return `<div class="empty"><h2 style="margin-top:0">Start with a category</h2><p>Each category gets its own color and pin on the calendar. Tap one to add it, or make your own.</p>
+  <div class="presets">${P.map(p=>`<button class="chip" style="--c:${p[1]}" data-act="preset" data-p="${esc(JSON.stringify(p))}">${icon(p[2],p[1])}${p[0]}</button>`).join('')}<button class="chip add" data-act="newcat">+ New category</button></div></div>`;
+}
+
+function vLists(){
+  const cats=catList();if(!cats.length)return emptyStart();
+  if(!ui.cat||!S.cats[ui.cat])ui.cat=cats[0].id;
+  const c={id:ui.cat,...S.cats[ui.cat]},t=today();
+  let h=`<div class="chips" role="tablist">${cats.map(k=>`<button class="chip ${k.id===c.id?'sel':''}" role="tab" aria-selected="${k.id===c.id}" style="--c:${okColor(k.color)}" data-act="cat" data-id="${esc(k.id)}">${icon(k.icon,k.color)}${esc(k.name)}</button>`).join('')}<button class="chip add" data-act="newcat">+ New</button></div>`;
+  h+=`<div class="toprow" style="margin-top:6px"><h2 style="flex:1;margin:8px 0">${icon(c.icon,c.color)}${esc(c.name)}</h2><button class="btn ghost small" data-act="editcat" data-id="${esc(c.id)}">Edit</button><button class="btn small" data-act="new" data-cat="${esc(c.id)}">+ Add</button></div>`;
+  const all=itemList().filter(i=>i.cat===c.id);
+  const habits=all.filter(i=>i.rep!=='none'&&(!i.end||i.end>=t));
+  const todo=all.filter(i=>i.rep==='none'&&!isDone(i,i.date)&&i.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
+  const missed=all.filter(i=>i.rep==='none'&&!isDone(i,i.date)&&i.date<t).sort((a,b)=>b.date.localeCompare(a.date));
+  const arch=all.filter(i=>i.rep==='none'&&isDone(i,i.date)).sort((a,b)=>b.date.localeCompare(a.date));
+  const stopped=all.filter(i=>i.rep!=='none'&&i.end&&i.end<t);
+  const wk=monday(t),days=[...Array(7)].map((_,k)=>addD(wk,k));
+  if(habits.length){
+    h+=`<h3>Habits · this week</h3>`+habits.map(i=>{
+      const dots=days.map(d=>!occurs(i,d)?'<span style="opacity:.25">·</span>':d>t?'○':isDone(i,d)?`<span style="color:${okColor(c.color)}">●</span>`:d===t?'○':'<span class="miss">✕</span>').join(' ');
+      return `<div class="row"><button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${REP[i.rep]}${i.min?' · '+i.min+' min':''}</span></button><span aria-label="This week, Monday to Sunday" style="font-size:14px;white-space:nowrap">${dots}</span></div>`}).join('');
+  }
+  const sec=(title,list,fn)=>list.length?`<h3>${title}</h3>`+list.map(fn).join(''):'';
+  h+=sec('To do',todo,i=>rowWithDate(i));
+  h+=sec('Missed · counted as not done',missed,i=>rowWithDate(i,true));
+  h+=sec('Archive · done',arch.slice(0,60),i=>rowWithDate(i));
+  h+=sec('Stopped habits',stopped,i=>`<div class="row"><button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${REP[i.rep]} · ${fmt(i.date,{day:'numeric',month:'short'})} – ${fmt(i.end,{day:'numeric',month:'short'})}</span></button></div>`);
+  if(!all.length)h+=`<div class="empty"><p>Nothing in ${esc(c.name)} yet. Add a one-time task or a repeating habit.</p><button class="btn" data-act="new" data-cat="${esc(c.id)}">+ Add to ${esc(c.name)}</button></div>`;
+  return h;
+}
+function rowWithDate(i,miss){
+  const c=S.cats[i.cat],d=isDone(i,i.date),fut=i.date>today();
+  return `<div class="row"><button class="chk ${d?'on':''}" style="--c:${okColor(c.color)}" data-act="tog" data-id="${esc(i.id)}" data-day="${i.date}" ${fut?'disabled':''} aria-pressed="${d}" aria-label="${d?'Mark not done':'Mark done'}: ${esc(i.title)}"><span></span></button>
+  <button class="tt" data-act="edit" data-id="${esc(i.id)}"><b>${esc(i.title)}</b><span class="meta">${fmt(i.date,{weekday:'short',day:'numeric',month:'short'})}${i.min?' · '+i.min+' min':''}${miss?' · <span class="miss">Missed</span>':''}</span></button>${miss&&!i.redone?`<button class="btn ghost small" data-act="redo" data-id="${esc(i.id)}">Do today</button>`:''}</div>`;
+}
+
+function vCal(){
+  const [y,m]=ui.month.split('-').map(Number),first=ymd(new Date(y,m-1,1)),start=monday(first),t=today(),cats=catList();
+  let h=`<div class="daynav"><button class="nb" data-act="mon" data-n="-1" aria-label="Previous month">‹</button><b>${fmt(first,{month:'long',year:'numeric'})}</b><button class="nb" data-act="mon" data-n="1" aria-label="Next month">›</button></div>`;
+  h+=`<div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="wd">${d}</div>`).join('')}`;
+  const items=itemList();
+  for(let k=0;k<42;k++){
+    const s=addD(start,k),inM=s.slice(0,7)===ui.month;
+    if(k>=35&&!inM)break;
+    const pins=cats.map(c=>{
+      const list=items.filter(i=>i.cat===c.id&&occurs(i,s));if(!list.length)return '';
+      const all=list.every(i=>isDone(i,s)),cls=all?'':s<t?'pin-miss':'pin-fut';
+      return icon(c.icon,c.color,cls);
+    }).join('');
+    h+=`<button class="cell ${inM?'':'out'} ${s===t?'now':''}" data-act="open" data-day="${s}" aria-label="${fmt(s,{day:'numeric',month:'long'})}"><span class="n" style="${inM?'':'opacity:.35'}">${parse(s).getDate()}</span><span class="pins">${pins}</span></button>`;
+  }
+  h+=`</div><p class="sum" style="margin-top:10px">A bright pin means everything in that category was done. A faded pin means something was left unticked, so it counts as not done. Tap a day to open it.</p>`;
+  if(cats.length)h+=`<div class="chips">${cats.map(c=>`<span class="chip" style="--c:${okColor(c.color)};min-height:36px">${icon(c.icon,c.color)}${esc(c.name)}</span>`).join('')}</div>`;
+  return h;
+}
+
+function vStats(){
+  const t=today(),wk=ui.week,days=[...Array(7)].map((_,k)=>addD(wk,k)),cats=catList(),items=itemList();
+  const per={};cats.forEach(c=>per[c.id]={c,done:0,miss:0,left:0,min:0});
+  const daily=days.map(s=>{let d=0,n=0,x=0;for(const i of items){if(!occurs(i,s))continue;n++;const p=per[i.cat];
+    if(isDone(i,s)){d++;p.done++;p.min+=Number(i.min)||0}else if(s<t){x++;p.miss++}else p.left++}return{s,d,n,x}});
+  const D=daily.reduce((a,b)=>a+b.d,0),X=daily.reduce((a,b)=>a+b.x,0),L=daily.reduce((a,b)=>a+b.n,0)-D-X;
+  const pct=D+X?Math.round(D/(D+X)*100):0;
+  const rows=Object.values(per).filter(p=>p.done+p.miss+p.left).sort((a,b)=>b.done-a.done||b.min-a.min);
+  const top=rows.find(p=>p.done);
+  let h=`<div class="daynav"><button class="nb" data-act="wk" data-n="-7" aria-label="Previous week">‹</button><b>${fmt(wk,{day:'numeric',month:'short'})} – ${fmt(addD(wk,6),{day:'numeric',month:'short'})}</b><button class="nb" data-act="wk" data-n="7" aria-label="Next week">›</button></div>`;
+  h+=`<div class="hero"><div class="big">${pct}%</div><div><b>${top?`Most worked on: ${esc(top.c.name)}`:'No finished items yet this week'}</b><div class="sum">${D} done · ${X} not done${L?` · ${L} still to come`:''}</div></div></div>`;
+  if(rows.length){
+    const max=Math.max(...rows.map(p=>p.done+p.miss+p.left),1);
+    h+=`<h2>By category</h2><div class="bars">${rows.map(p=>{const col=okColor(p.c.color);return `<div class="b"><div class="lab">${icon(p.c.icon,col)}<span>${esc(p.c.name)}</span><span>${p.done} done · ${p.miss} not done${p.min?` · ${p.min} min`:''}</span></div>
+    <div class="track" role="img" aria-label="${p.done} done, ${p.miss} not done, ${p.left} to come"><i style="width:${p.done/max*100}%;background:${col}"></i><i style="width:${p.miss/max*100}%;background:${col};opacity:.25"></i><i style="width:${p.left/max*100}%;background:var(--line)"></i></div></div>`}).join('')}</div>`;
+  }
+  h+=`<h2>Day by day</h2><div class="week">${daily.map(d=>`<div><span class="sum">${fmt(d.s,{weekday:'short'})}</span><b>${d.n?`${d.d}/${d.n}`:'–'}</b>${d.x?`<span class="miss">${d.x} missed</span>`:'&nbsp;'}</div>`).join('')}</div>`;
+  const missed=[];for(const s of days){if(s>=t)break;for(const i of items)if(occurs(i,s)&&!isDone(i,s))missed.push([i,s])}
+  if(missed.length)h+=`<h3>Not done this week</h3>`+missed.map(([i,s])=>{const c=S.cats[i.cat];return `<div class="row">${icon(c.icon,c.color)}<div class="tt"><b>${esc(i.title)}</b><span class="meta">${fmt(s,{weekday:'long'})}</span></div></div>`}).join('');
+  return h;
+}
+
+/* ---------- render ---------- */
+function render(){
+  if(mode==='loading')return;
+  document.querySelectorAll('nav.tabs button').forEach(b=>{if(b.dataset.tab===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('#ttl').textContent={today:'My day',lists:'Lists',cal:'Calendar',stats:'This week'}[ui.tab];
+  $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='lists'?vLists():ui.tab==='cal'?vCal():vStats();
+  const cats=catList();
+  $('#quick').hidden=!(ui.tab==='today'&&cats.length);
+  if(!ui.qcat||!S.cats[ui.qcat])ui.qcat=cats[0]?.id||null;
+  $('#qcats').innerHTML=cats.map(c=>`<button type="button" class="chip ${c.id===ui.qcat?'sel':''}" style="--c:${okColor(c.color)}" data-act="qcat" data-id="${esc(c.id)}">${icon(c.icon,c.color)}${esc(c.name)}</button>`).join('');
+}
+
+/* ---------- dialogs ---------- */
+let editId=null,catEdit=null,armed=null;
+function openItem(id,preset={}){
+  editId=id;const i=id?S.items[id]:{title:'',cat:preset.cat||ui.qcat,date:preset.date||ui.day,rep:'none',min:''};
+  $('#itemH').textContent=id?'Edit item':'New item';
+  $('#iTitle').value=i.title||preset.title||'';
+  $('#iCat').innerHTML=catList().map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $('#iCat').value=i.cat;$('#iDate').value=i.date;$('#iRep').value=i.rep||'none';$('#iMin').value=i.min||'';
+  $('#iTime').value=isTime(i.time)?i.time:'';$('#iRem').value=i.remind==null||i.remind===''?'':String(i.remind);$('#iRemNote').hidden=true;
+  $('#iDel').hidden=!id;$('#iStop').hidden=!(id&&i.rep&&i.rep!=='none'&&!(i.end&&i.end<today()));
+  disarm();$('#itemDlg').showModal();
+}
+function disarm(){armed=null;$('#iDel').textContent='Delete';$('#cDel').textContent='Delete'}
+$('#itemF').addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=$('#iTitle').value.trim();if(!title)return;
+  const old=editId?S.items[editId]:{};
+  const time=$('#iTime').value,rem=$('#iRem').value;
+  if(rem!==''&&!time){$('#iRemNote').hidden=false;$('#iTime').focus();return}
+  const data={...old,title,cat:$('#iCat').value,date:$('#iDate').value||ui.day,rep:$('#iRep').value,min:Number($('#iMin').value)||0,time:time||'',remind:rem===''?null:Number(rem)};
+  if(data.rep==='none')delete data.end;
+  if(!old.created)data.created=new Date().toISOString();
+  put('items',editId||uid('i'),data);$('#itemDlg').close();setTimeout(checkReminders,800);
+});
+$('#iCancel').onclick=()=>$('#itemDlg').close();
+$('#iStop').onclick=()=>{const i=S.items[editId];if(!i)return;put('items',editId,{...i,end:addD(today(),-1)<i.date?i.date:addD(today(),-1)});$('#itemDlg').close();toast('Habit stopped. Its history stays in your stats.')};
+$('#iDel').onclick=()=>{
+  if(armed!=='item'){armed='item';$('#iDel').textContent='Tap again to delete';return}
+  const data=S.items[editId];lastDel={col:'items',id:editId,data};del('items',editId);$('#itemDlg').close();toast('Item deleted',true);
+};
+
+function openCat(id){
+  catEdit=id;const c=id?S.cats[id]:{name:'',color:COLORS[catList().length%COLORS.length],icon:Object.keys(ICONS)[catList().length%12]};
+  $('#catH').textContent=id?'Edit category':'New category';$('#cName').value=c.name||'';
+  $('#cColors').innerHTML=COLORS.map(k=>`<label><input type="radio" name="col" value="${k}" ${k===okColor(c.color)?'checked':''} aria-label="Color ${k}"><span style="background:${k}"></span></label>`).join('');
+  $('#cIcons').innerHTML=Object.keys(ICONS).map(k=>`<label><input type="radio" name="ico" value="${k}" ${k===okIcon(c.icon)?'checked':''} aria-label="${k}"><span>${icon(k,c.color)}</span></label>`).join('');
+  $('#cDel').hidden=!id;disarm();$('#catDlg').showModal();
+}
+$('#cColors').addEventListener('change',()=>{const col=$('#cColors input:checked')?.value;document.querySelectorAll('#cIcons .ic').forEach(s=>s.style.color=col)});
+$('#catF').addEventListener('submit',e=>{
+  e.preventDefault();const name=$('#cName').value.trim();if(!name)return;
+  const old=catEdit?S.cats[catEdit]:{order:catList().length};
+  const id=catEdit||uid('c');
+  ui.cat=id;ui.qcat=id;
+  put('cats',id,{...old,name,color:$('#cColors input:checked')?.value||COLORS[0],icon:$('#cIcons input:checked')?.value||'star'});
+  ui.cat=id;ui.qcat=id;$('#catDlg').close();
+});
+$('#cCancel').onclick=()=>$('#catDlg').close();
+$('#cDel').onclick=async()=>{
+  const n=itemList().filter(i=>i.cat===catEdit).length;
+  if(armed!=='cat'){armed='cat';$('#cDel').textContent=n?`Tap again: deletes ${n} item${n>1?'s':''} too`:'Tap again to delete';return}
+  const id=catEdit;$('#catDlg').close();
+  for(const i of itemList().filter(i=>i.cat===id))await del('items',i.id);
+  await del('cats',id);ui.cat=null;toast('Category deleted');
+};
+
+/* ---------- export ---------- */
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function buildICS(){
+  const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pins planner//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Pins planner'];
+  for(const i of itemList()){
+    const c=S.cats[i.cat],d=i.date.replace(/-/g,'');
+    L.push('BEGIN:VEVENT','UID:'+i.id+'@pins-planner','DTSTAMP:'+st);
+    if(isTime(i.time)){
+      const [h,mi]=i.time.split(':').map(Number),a=parse(i.date);a.setHours(h,mi,0,0);
+      const b=new Date(a.getTime()+Math.max(Number(i.min)||0,15)*60000);
+      const loc=x=>ymd(x).replace(/-/g,'')+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
+      L.push('DTSTART:'+loc(a),'DTEND:'+loc(b));
+    }else L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+addD(i.date,1).replace(/-/g,''));
+    L.push('SUMMARY:'+icsEsc(`${c.name}: ${i.title}${i.min?` (${i.min} min)`:''}`),'CATEGORIES:'+icsEsc(c.name),'TRANSP:TRANSPARENT');
+    const until=i.end?';UNTIL='+i.end.replace(/-/g,''):'';
+    if(i.rep==='daily')L.push('RRULE:FREQ=DAILY'+until);
+    if(i.rep==='weekdays')L.push('RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'+until);
+    if(i.rep==='weekly')L.push('RRULE:FREQ=WEEKLY'+until);
+    if(hasRem(i))L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(i.title),'TRIGGER:'+(i.remind?'-PT'+i.remind+'M':'PT0M'),'END:VALARM');
+    L.push('END:VEVENT');
+  }
+  L.push('END:VCALENDAR');return L.join('\r\n');
+}
+$('#expBtn').onclick=()=>{$('#expMsg').hidden=true;$('#expTxt').hidden=true;$('#expCopy').hidden=true;$('#expDlg').showModal()};
+$('#expClose').onclick=()=>$('#expDlg').close();
+$('#expGo').onclick=async()=>{
+  const txt=buildICS(),msg=$('#expMsg');
+  const fallback=why=>{msg.textContent=why+' Copy the text below into a file named pins-planner.ics, or open this page in Safari to save it.';msg.hidden=false;$('#expTxt').value=txt;$('#expTxt').hidden=false;$('#expCopy').hidden=false};
+  if(!itemList().length){msg.textContent='Add some items first.';msg.hidden=false;return}
+  const dl=window.claude?.use?await window.claude.use('downloads').catch(()=>null):null;
+  if(!dl)return fallback('Saving files is not available here.');
+  try{const r=await dl.save({filename:'pins-planner.ics',data:new Blob([txt],{type:'text/calendar'})});msg.textContent=r.status==='delivered'?'Sent.':'Saved. Open the file and choose “Add All”.';msg.hidden=false}
+  catch(e){if(e&&e.code==='cancelled'||e&&e.code==='declined'){msg.textContent='Not saved.';msg.hidden=false}else fallback('The file could not be saved.')}
+};
+$('#expCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#expTxt').value);$('#expCopy').textContent='Copied'}catch(e){$('#expTxt').select()}};
+
+/* ---------- toast ---------- */
+let tt;
+function toast(t,undo){$('#toastT').textContent=t;$('#toastU').hidden=!undo;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000)}
+$('#toastU').onclick=()=>{if(lastDel){put(lastDel.col,lastDel.id,lastDel.data);lastDel=null}$('#toast').hidden=true};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-tab]');if(!b)return;
+  if(b.dataset.tab){ui.tab=b.dataset.tab;try{localStorage.setItem('pins-tab',ui.tab)}catch(x){}render();scrollTo(0,0);return}
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='tog'){const i=S.items[id];if(!i)return;const s=b.dataset.day;mark(s,id,!isDone({id},s))}
+  else if(a==='edit')openItem(id);
+  else if(a==='day'){ui.day=addD(ui.day,+b.dataset.n);render()}
+  else if(a==='gotoday'){ui.day=today();render()}
+  else if(a==='open'){ui.day=b.dataset.day;ui.tab='today';render();scrollTo(0,0)}
+  else if(a==='mon'){const[y,m]=ui.month.split('-').map(Number);const d=new Date(y,m-1+(+b.dataset.n),1);ui.month=ymd(d).slice(0,7);render()}
+  else if(a==='wk'){ui.week=addD(ui.week,+b.dataset.n);render()}
+  else if(a==='cat'){ui.cat=id;render()}
+  else if(a==='qcat'){ui.qcat=id;render()}
+  else if(a==='newcat')openCat(null);
+  else if(a==='editcat')openCat(id);
+  else if(a==='new')openItem(null,{cat:b.dataset.cat,date:today()});
+  else if(a==='preset'){const p=JSON.parse(b.dataset.p);const nid=uid('c');ui.cat=nid;ui.qcat=nid;put('cats',nid,{name:p[0],color:p[1],icon:p[2],order:catList().length})}
+  else if(a==='redo'){const i=S.items[id];if(!i)return;put('items',id,{...i,redone:true});put('items',uid('i'),{title:i.title,cat:i.cat,date:today(),rep:'none',min:i.min||0,created:new Date().toISOString()});toast('Added to today. The missed one still counts as not done.')}
+});
+$('#qf').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('#qin').value.trim();if(!v||!ui.qcat)return;
+  put('items',uid('i'),{title:v,cat:ui.qcat,date:ui.day,rep:'none',min:0,created:new Date().toISOString()});$('#qin').value='';
+});
+$('#qmore').onclick=()=>openItem(null,{title:$('#qin').value.trim(),cat:ui.qcat,date:ui.day});
+
+/* in-app reminders while the page is open */
+const fired=new Set();
+function checkReminders(){
+  const now=new Date(),t=today(),mins=now.getHours()*60+now.getMinutes();
+  for(const i of on(t)){
+    if(!hasRem(i)||isDone(i,t))continue;
+    const [h,mi]=i.time.split(':').map(Number),at=h*60+mi-i.remind,key=i.id+'|'+t;
+    if(mins>=at&&mins<=at+10&&!fired.has(key)){
+      fired.add(key);const c=S.cats[i.cat];
+      showRem(`${c.name}: ${i.title}`,i.remind?`in ${i.remind} min, at ${i.time}`:`now, ${i.time}`,i.id);
+    }
+  }
+}
+function showRem(title,when,id){
+  $('#remT').textContent=title;$('#remW').textContent=when;$('#remBar').dataset.id=id;$('#remBar').hidden=false;
+}
+$('#remDone').onclick=()=>{const id=$('#remBar').dataset.id;if(S.items[id])mark(today(),id,true);$('#remBar').hidden=true};
+$('#remX').onclick=()=>$('#remBar').hidden=true;
+setInterval(checkReminders,30000);setTimeout(checkReminders,3000);
+
+/* keep "today" correct if the app stays open past midnight */
+let lastToday=today();
+setInterval(()=>{const t=today();if(t!==lastToday){if(ui.day===lastToday)ui.day=t;lastToday=t;render()}},60000);
+
+/* ---------- boot ---------- */
+async function boot(){
+  if(!window.claude?.use){mode='local';loadLocal();note('Saved on this device only.');render();return}
+  const slow=setTimeout(()=>{$('#view').innerHTML='<p class="sum">Still connecting to your saved planner…</p>'},4000);
+  db=await window.claude.use('db').catch(()=>null);
+  clearTimeout(slow);
+  if(!db){mode='local';loadLocal();note('Sign in to keep your planner synced between phone and computer. For now it is saved on this device only.');render();return}
+  mode='db';render();
+  let pending=3;const wait=setTimeout(()=>note('Your saved data cannot be reached yet. It may be out of date.'),10000);
+  const sub=(col,map)=>db.collection(col).onSnapshot(s=>{
+    const m={};s.docs.forEach(d=>m[d.id]=map(d.data()));S[col]=m;
+    if(!s.metadata.fromCache&&pending>0&&--pending===0){clearTimeout(wait);note('')}
+    render();
+  },()=>{clearTimeout(wait);note('Your saved data cannot be reached right now.')});
+  sub('cats',d=>d);sub('items',d=>d);sub('done',d=>d.ids||{});
+}
+boot();
+}
+</script>
+</body>
+</html>

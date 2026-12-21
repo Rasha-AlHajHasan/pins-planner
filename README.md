@@ -1,0 +1,61 @@
+# Pins planner
+
+A mobile-first planner for daily tasks and habits. Each category has its own color and "pin" icon. The month calendar shows a pin for every category you worked on that day. Anything you didn't tick off counts as **not done**, so the weekly stats stay honest.
+
+Built as a single-file web app (no framework, no build step). On iPhone you add it to the Home Screen, and it opens full screen like a native app.
+
+## Features
+
+- **Categories as tabs.** Create, rename, recolor and delete categories (Work, Reading, Health…), each with one of 10 colors and 12 pin icons.
+- **Tasks and habits.** One-time tasks, or repeating habits (every day, weekdays, weekly), with optional minutes, time and reminder.
+- **Honest tracking.** Anything not ticked by the end of its day is counted as missed. "Do today" brings a missed task back without erasing the miss.
+- **Archive.** Finished tasks stay in each category's archive. Stopped habits keep their history.
+- **Pinned calendar.** Each day shows a pin per category. A bright pin means everything in that category was done; a faded pin means something was missed.
+- **Weekly stats.** Completion rate, the category you worked on most, minutes per category, a day-by-day breakdown and a list of what wasn't done.
+- **Reminders.** An in-app banner while the app is open, plus alarms in the calendar export so iPhone Calendar notifies you even when the app is closed.
+- **Phone calendar export.** Generates an `.ics` file (RFC 5545) with repeating events (`RRULE`) and alarms (`VALARM`).
+- **Undo, dark mode, safe-area support** for notched iPhones.
+
+## Tech stack
+
+| Layer | Used |
+|---|---|
+| Markup | HTML5 (`<dialog>` for edit sheets) |
+| Styling | CSS: custom properties, `light-dark()`, `color-mix()`, grid and flexbox, safe-area insets |
+| Logic | Vanilla JavaScript (ES2022), no dependencies |
+| Icons | Inline SVG |
+| Font | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (Google Fonts) |
+| Storage | `localStorage` on the device (when hosted inside Claude, a synced document database) |
+| Calendar | iCalendar `.ics` generation |
+
+## Run it on your laptop
+
+No install needed. Open `index.html` in Chrome or Edge.
+
+To preview it at phone size: press **F12**, then **Ctrl+Shift+M**, and pick an iPhone from the device list.
+
+Or serve it locally (lets you open it from a phone on the same Wi-Fi):
+
+```bash
+npx serve .
+# then open the address it prints, e.g. http://localhost:3000
+```
+
+## Install on iPhone
+
+1. Open the hosted app in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**.
+
+## How the data model works
+
+```
+cats/{id}   { name, color, icon, order }
+items/{id}  { title, cat, date, rep: none|daily|weekdays|weekly, end?, min, time, remind }
+done/{date} { ids: { [itemId]: true|false } }
+```
+
+An item "occurs" on a day based on its start date, repeat rule and optional end date. A day's occurrence is **done** only if it was ticked. Past occurrences that weren't ticked are **missed**. Stats and calendar pins are all computed from these three collections.
+
+## License
+
+[MIT](LICENSE)
