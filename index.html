@@ -489,7 +489,15 @@ $('#expGo').onclick=async()=>{
   const txt=buildICS(),msg=$('#expMsg');
   const fallback=why=>{msg.textContent=why+' Copy the text below into a file named pins-planner.ics, or open this page in Safari to save it.';msg.hidden=false;$('#expTxt').value=txt;$('#expTxt').hidden=false;$('#expCopy').hidden=false};
   if(!itemList().length){msg.textContent='Add some items first.';msg.hidden=false;return}
-  const dl=window.claude?.use?await window.claude.use('downloads').catch(()=>null):null;
+  if(!window.claude?.use){
+    try{
+      const url=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));
+      const a=document.createElement('a');a.href=url;a.download='pins-planner.ics';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),10000);
+      msg.textContent='Downloaded. Open pins-planner.ics and choose “Add All”.';msg.hidden=false;return;
+    }catch(e){return fallback('The file could not be saved.')}
+  }
+  const dl=await window.claude.use('downloads').catch(()=>null);
   if(!dl)return fallback('Saving files is not available here.');
   try{const r=await dl.save({filename:'pins-planner.ics',data:new Blob([txt],{type:'text/calendar'})});msg.textContent=r.status==='delivered'?'Sent.':'Saved. Open the file and choose “Add All”.';msg.hidden=false}
   catch(e){if(e&&e.code==='cancelled'||e&&e.code==='declined'){msg.textContent='Not saved.';msg.hidden=false}else fallback('The file could not be saved.')}
