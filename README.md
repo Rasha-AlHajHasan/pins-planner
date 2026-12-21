@@ -4,6 +4,8 @@ A mobile-first planner for daily tasks and habits. Each category has its own col
 
 Built as a single-file web app (no framework, no build step). On iPhone you add it to the Home Screen, and it opens full screen like a native app.
 
+**Live demo: https://rasha-alhajhasan.github.io/pins-planner/**
+
 ## Features
 
 - **Categories as tabs.** Create, rename, recolor and delete categories (Work, Reading, Health…), each with one of 10 colors and 12 pin icons.
@@ -43,7 +45,7 @@ npx serve .
 
 ## Install on iPhone
 
-1. Open the hosted app in **Safari**.
+1. Open https://rasha-alhajhasan.github.io/pins-planner/ in **Safari**.
 2. Tap **Share**, then **Add to Home Screen**.
 
 ## How the data model works
