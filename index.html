@@ -33,7 +33,7 @@ header.top{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:
 .toprow{display:flex;align-items:center;gap:12px}
 .toprow h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;flex:1;letter-spacing:-.02em}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
-@media(max-width:480px){#themeBtn,#expBtn{padding:0 13px}#themeBtn span,#expBtn span{display:none}.toprow h1{font-size:25px}.toprow{gap:8px}}
+@media(max-width:480px){#setBtn,#expBtn{padding:0 13px}#setBtn span,#expBtn span{display:none}.toprow h1{font-size:25px}.toprow{gap:8px}}
 #note{font-size:13px;color:var(--soft);margin:4px 0 0}
 main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 h2{font-size:20px;margin:22px 0 8px;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -129,16 +129,41 @@ label.f input,label.f select,textarea{height:46px;border-radius:12px;border:2px 
 textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospace}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;max-width:calc(100vw - 32px);z-index:5}
 #toast button{color:var(--brand);font-weight:800;padding:0 10px}
-#remBar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);max-width:520px;margin:0 auto;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0004;z-index:6}
+#remBar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);max-width:520px;margin:0 auto;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0004;z-index:12}
+/* lock screen */
+#lock{position:fixed;inset:0;z-index:10;background:#fbf3ea center/cover no-repeat;color:#5a1530;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s ease-in,opacity .35s;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 26px)}
+#lock.off{transform:translateY(-100%);opacity:.4}
+#lock .paper{background:#fffaf4f2;border-radius:22px;padding:10px 24px;box-shadow:0 4px 18px #5a153026}
+#lockT{display:block;font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#lockD{font-weight:600;font-size:15px}
+#lockQ{font-size:25px;font-weight:700;line-height:1.3;max-width:270px;padding:26px 24px;border:3px solid #8e2a4b;border-radius:8px;outline:2px dashed #e0a45c;outline-offset:-11px}
+#lockGo{padding:0 24px;min-height:52px;border-radius:999px;background:#8e2a4b;color:#fff;font-weight:700;box-shadow:0 4px 18px #5a153040}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--onbrand)}
+.swi{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:600;cursor:pointer}
+.swi input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:52px;height:32px;border-radius:99px;background:var(--soft);position:relative;cursor:pointer;transition:background .15s}
+.swi input::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.swi input:checked{background:var(--brand)}.swi input:checked::after{transform:translateX(20px);background:var(--onbrand)}
+.lockrow{display:flex;gap:14px;align-items:center}
+#lockPrev{flex:none;width:84px;height:172px;border-radius:14px;border:3px solid var(--line);background:#fbf3ea center/cover no-repeat}
+.lockrow div:last-child{display:grid;gap:8px;flex:1}
+#setDlg h3{margin:6px 0 -4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div id="lock" hidden>
+  <div class="paper"><b id="lockT"></b><span id="lockD"></span></div>
+  <div class="paper" id="lockQ" hidden>Bloom a little every day</div>
+  <button type="button" id="lockGo">Tap to open</button>
+</div>
+<script>try{if(localStorage.getItem('pins-lock')!=='off')document.getElementById('lock').hidden=false}catch(e){}</script>
 
 <header class="top wrap">
   <div class="toprow">
     <h1 style="flex:1;min-width:0"><button id="ttl" type="button" aria-label="Rename"><span id="ttlT">Rasha's calendar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></h1>
-    <button class="pill" id="themeBtn" type="button"></button>
+    <button class="pill" id="setBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Settings</span></button>
     <button class="pill" id="expBtn" type="button" aria-label="Add to phone calendar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span>Phone calendar</span></button>
   </div>
   <p id="note" hidden></p>
@@ -212,6 +237,27 @@ textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospa
       <button type="button" class="btn ghost small" id="cCancel">Cancel</button>
       <button type="submit" class="btn small">Save</button>
     </div>
+  </form>
+</dialog>
+
+<dialog id="setDlg">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <h3>Theme</h3>
+    <div class="seg" id="themeSeg"></div>
+    <h3>Lock screen</h3>
+    <label class="swi">Show it when the app opens<input type="checkbox" role="switch" id="lockOn"></label>
+    <div class="lockrow">
+      <div id="lockPrev" role="img" aria-label="Current lock screen picture"></div>
+      <div>
+        <button type="button" class="btn small" id="lockPick">Choose picture</button>
+        <button type="button" class="btn ghost small" id="lockReset">Use the flowers</button>
+        <button type="button" class="btn ghost small" id="lockShow">Preview</button>
+      </div>
+    </div>
+    <input type="file" id="lockFile" accept="image/*" hidden aria-label="Lock screen picture">
+    <p class="sum" id="lockMsg" role="status" style="margin:0">Your picture stays on this device only.</p>
+    <div class="acts"><button type="submit" class="btn small">Done</button></div>
   </form>
 </dialog>
 
@@ -611,12 +657,11 @@ let theme='auto';try{const t=localStorage.getItem('pins-theme');if(THEMES.includ
 function applyTheme(){
   const r=document.documentElement;
   if(theme==='auto')delete r.dataset.theme;else r.dataset.theme=theme;
-  const b=$('#themeBtn');b.innerHTML=TICON[theme]+'<span>'+TNAME[theme]+'</span>';
-  b.setAttribute('aria-label','Theme: '+TNAME[theme]+'. Tap to change.');
+  $('#themeSeg').innerHTML=THEMES.map(k=>`<button type="button" data-theme-pick="${k}" aria-pressed="${k===theme}">${TICON[k]}${TNAME[k]}</button>`).join('');
   const dark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=dark?'#170f13':'#fffafb';m.removeAttribute('media')});
 }
-$('#themeBtn').onclick=()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];try{localStorage.setItem('pins-theme',theme)}catch(e){}applyTheme()};
+$('#themeSeg').onclick=e=>{const b=e.target.closest('[data-theme-pick]');if(!b)return;theme=b.dataset.themePick;try{localStorage.setItem('pins-theme',theme)}catch(x){}applyTheme();$('#themeSeg [aria-pressed=true]').focus()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(theme==='auto')applyTheme()});
 applyTheme();
 
@@ -627,6 +672,74 @@ $('#ttl').onclick=()=>{$('#nName').value=appName;$('#nameDlg').showModal();$('#n
 $('#nCancel').onclick=()=>$('#nameDlg').close();
 $('#nameF').addEventListener('submit',e=>{e.preventDefault();const v=$('#nName').value.trim();if(!v)return;appName=v.slice(0,40);try{localStorage.setItem('pins-name',appName)}catch(x){}applyName();$('#nameDlg').close()});
 applyName();
+
+/* ---------- lock screen: a cover picture shown before the planner (not a password) ---------- */
+const LOCK_ART='lock-default.jpg',RELOCK_MS=5*60000;
+let lockOn=true,lockPic=null,hiddenAt=0;
+try{lockOn=localStorage.getItem('pins-lock')!=='off'}catch(e){}
+/* the picture lives in IndexedDB, so it never takes room from the planner's own data */
+function picStore(kind,val){
+  return new Promise((ok,no)=>{
+    const o=indexedDB.open('pins-lock',1);
+    o.onupgradeneeded=()=>o.result.createObjectStore('pic');
+    o.onerror=()=>no(o.error);
+    o.onsuccess=()=>{
+      const d=o.result,t=d.transaction('pic',kind==='get'?'readonly':'readwrite'),s=t.objectStore('pic');
+      const r=kind==='get'?s.get('lock'):kind==='set'?s.put(val,'lock'):s.delete('lock');
+      t.oncomplete=()=>{d.close();ok(r.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)};
+    };
+  });
+}
+function paintLock(){
+  const u=`url("${lockPic||LOCK_ART}")`;
+  $('#lock').style.backgroundImage=u;$('#lockPrev').style.backgroundImage=u;
+  $('#lockQ').hidden=!!lockPic;$('#lockReset').hidden=!lockPic;$('#lockOn').checked=lockOn;
+}
+function lockClock(){
+  const n=new Date();
+  $('#lockT').textContent=n.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  $('#lockD').textContent=n.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+}
+const behind=v=>['header.top','#view','#quick','nav.tabs'].forEach(s=>$(s).inert=v);
+function showLock(){lockClock();const l=$('#lock');l.classList.remove('off');l.hidden=false;behind(true);$('#lockGo').focus({preventScroll:true})}
+function openLock(){const l=$('#lock');if(l.classList.contains('off'))return;l.classList.add('off');behind(false);setTimeout(()=>{if(l.classList.contains('off'))l.hidden=true},380)}
+$('#lock').onclick=openLock;
+let swipeY=null;
+$('#lock').addEventListener('touchstart',e=>{swipeY=e.touches[0].clientY},{passive:true});
+$('#lock').addEventListener('touchend',e=>{if(swipeY!==null&&swipeY-e.changedTouches[0].clientY>40)openLock();swipeY=null});
+setInterval(()=>{if(!$('#lock').hidden)lockClock()},5000);
+/* back again after five minutes away, unless something is being typed */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){hiddenAt=Date.now();return}
+  if(lockOn&&hiddenAt&&Date.now()-hiddenAt>RELOCK_MS&&!document.querySelector('dialog[open]')&&!$('#qin').value)showLock();
+});
+/* shrink to phone size first: a camera photo is far bigger than a screen needs */
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=url;await im.decode();
+    const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.86);
+  }finally{URL.revokeObjectURL(url)}
+}
+const lockMsg=t=>$('#lockMsg').textContent=t;
+$('#setBtn').onclick=()=>{lockMsg('Your picture stays on this device only.');$('#setDlg').showModal()};
+$('#lockOn').onchange=e=>{lockOn=e.target.checked;try{localStorage.setItem('pins-lock',lockOn?'on':'off')}catch(x){}};
+$('#lockPick').onclick=()=>$('#lockFile').click();
+$('#lockFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  lockMsg('Adding your picture…');
+  let pic;try{pic=await shrink(f)}catch(x){lockMsg('That file could not be opened as a picture. Try a JPG or PNG.');return}
+  lockPic=pic;paintLock();
+  try{await picStore('set',pic);lockMsg('Saved. You will see it next time the app opens.')}
+  catch(x){lockMsg('Showing it for now, but this browser would not save it.')}
+};
+$('#lockReset').onclick=async()=>{try{await picStore('del');lockPic=null;paintLock();lockMsg('Back to the flowers.')}catch(x){lockMsg('Could not remove the picture. Try again.')}};
+$('#lockShow').onclick=()=>{$('#setDlg').close();showLock()};
+if(lockOn)showLock();
+picStore('get').then(p=>{if(typeof p==='string'&&p.startsWith('data:image/'))lockPic=p}).catch(()=>{}).finally(paintLock);
 
 /* ---------- toast ---------- */
 let tt;
