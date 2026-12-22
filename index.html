@@ -15,7 +15,7 @@
 <script>try{const t=localStorage.getItem('pins-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Pins planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Sacramento&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffafb,#170f13);--ink:light-dark(#2a1a21,#f6edf0);--soft:light-dark(#6e5560,#c2a9b3);
@@ -31,9 +31,9 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header.top{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:6px}
 .toprow{display:flex;align-items:center;gap:12px}
-.toprow h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;flex:1;letter-spacing:-.02em}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
-@media(max-width:480px){#setBtn,#expBtn{padding:0 13px}#setBtn span,#expBtn span{display:none}.toprow h1{font-size:25px}.toprow{gap:8px}}
+.toprow h1{margin:0;flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;color:var(--brand);font-weight:600;font-size:14px}
+@media(max-width:480px){#setBtn,#expBtn{padding:0 13px}#setBtn span,#expBtn span{display:none}.toprow h1{font-size:38px}.toprow{gap:0}}
 #note{font-size:13px;color:var(--soft);margin:4px 0 0}
 main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 h2{font-size:20px;margin:22px 0 8px;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -41,7 +41,7 @@ h3{font-size:13px;color:var(--soft);font-weight:700;margin:18px 0 6px}
 .ic{width:22px;height:22px;flex:none;display:inline-block}
 .daynav{display:flex;align-items:center;gap:6px;margin-top:8px}
 .daynav b{flex:1;text-align:center;font-size:18px}
-.nb{width:44px;border-radius:12px;background:var(--card);font-size:20px;font-weight:700}
+.nb{width:44px;border-radius:12px;color:var(--brand);font-size:26px;font-weight:700}
 .prog{height:10px;border-radius:9px;background:var(--card);overflow:hidden;margin:12px 0 4px}
 .prog i{display:block;height:100%;background:var(--ok);border-radius:9px}
 .sum{font-size:14px;color:var(--soft)}
@@ -98,7 +98,8 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:
 nav.tabs button{height:62px;font-size:13px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button[aria-current=page]{color:var(--brand)}
-nav.tabs button[aria-current=page] svg{background:color-mix(in srgb,var(--brand) 14%,transparent);border-radius:10px;padding:2px 10px;width:44px;height:26px;box-sizing:border-box}
+nav.tabs button[aria-current=page] svg{stroke-width:2.8}
+#qmore{background:none;color:var(--brand);padding:0 10px;font-size:22px}
 .toprow h1{color:var(--brand)}
 #ttl{display:flex;align-items:center;gap:6px;text-align:left;min-height:44px;padding:0;font:inherit;color:inherit;letter-spacing:inherit;overflow-wrap:anywhere}
 #ttl svg{width:16px;height:16px;opacity:.45;flex:none}
@@ -130,6 +131,18 @@ textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospa
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;max-width:calc(100vw - 32px);z-index:5}
 #toast button{color:var(--brand);font-weight:800;padding:0 10px}
 #remBar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 10px);max-width:520px;margin:0 auto;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0004;z-index:12}
+/* handwriting: Sacramento thickened a little; Aref Ruqaa covers Arabic letters */
+.script,.toprow h1{font-family:Sacramento,"Aref Ruqaa","Plus Jakarta Sans",cursive;font-weight:400;letter-spacing:0;-webkit-text-stroke:.036em currentColor;stroke-linejoin:round;line-height:1.15}
+.toprow h1{font-size:42px}
+#lockHi{display:block;font-size:42px;color:#8e2a4b;max-width:290px;overflow-wrap:anywhere;padding:4px 4px 0}
+#lock.bye{justify-content:center;gap:26px}
+#lock.bye #lockT,#lock.bye #lockQ{display:none}
+#lock.bye #lockHi{font-size:52px}
+#lock.bye #lockD{display:block;padding:6px 0 8px}
+.byebtn{display:block;margin:26px auto 8px;font-size:30px;color:var(--brand);padding:4px 16px}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names button{font-size:27px;color:var(--brand);border:2px solid var(--line);border-radius:14px;padding:4px 14px}
+.names button[aria-pressed=true]{border-color:var(--brand)}
 /* background picture: sits behind everything, over the page color */
 #bgpic{position:fixed;inset:0;z-index:-1;pointer-events:none;background:center/cover no-repeat}
 .flowers{background-size:420px auto!important;background-repeat:repeat!important;background-position:top center!important}
@@ -143,7 +156,7 @@ body.pic #view .row{background:color-mix(in srgb,var(--bg) 80%,transparent);bord
 #lock .paper{background:#fffaf4f2;border-radius:22px;padding:10px 24px;box-shadow:0 4px 18px #5a153026}
 #lockT{display:block;font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #lockD{font-weight:600;font-size:15px}
-#lockQ{font-size:25px;font-weight:700;line-height:1.3;max-width:270px;padding:26px 24px;border:3px solid #8e2a4b;border-radius:8px;outline:2px dashed #e0a45c;outline-offset:-11px}
+#lockQ{font-size:44px;max-width:280px;padding:26px 24px;border:3px solid #8e2a4b;border-radius:8px;outline:2px dashed #e0a45c;outline-offset:-11px}
 #lockGo{padding:0 24px;min-height:52px;border-radius:999px;background:#8e2a4b;color:#fff;font-weight:700;box-shadow:0 4px 18px #5a153040}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .seg button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
@@ -163,8 +176,8 @@ body.pic #view .row{background:color-mix(in srgb,var(--bg) 80%,transparent);bord
 <body>
 <div id="bgpic" aria-hidden="true"></div>
 <div id="lock" hidden>
-  <div class="paper"><b id="lockT"></b><span id="lockD"></span></div>
-  <div class="paper" id="lockQ" hidden>Bloom a little every day</div>
+  <div class="paper"><span class="script" id="lockHi"></span><b id="lockT"></b><span id="lockD"></span></div>
+  <div class="paper script" id="lockQ" hidden>Bloom a little every day</div>
   <button type="button" id="lockGo">Tap to open</button>
 </div>
 <script>try{if(localStorage.getItem('pins-lock')!=='off')document.getElementById('lock').hidden=false}catch(e){}</script>
@@ -254,6 +267,9 @@ body.pic #view .row{background:color-mix(in srgb,var(--bg) 80%,transparent);bord
     <h2>Settings</h2>
     <h3>Theme</h3>
     <div class="seg" id="themeSeg"></div>
+    <h3>Messages</h3>
+    <label class="f">Welcome message<input id="say-hi" maxlength="40"></label>
+    <label class="f">Bye message<input id="say-bye" maxlength="40"></label>
     <h3>App background</h3>
     <label class="swi">Show a picture behind the planner<input type="checkbox" role="switch" id="bgOn"></label>
     <div class="lockrow">
@@ -286,6 +302,7 @@ body.pic #view .row{background:color-mix(in srgb,var(--bg) 80%,transparent);bord
   <form id="nameF" method="dialog">
     <h2>Name your planner</h2>
     <label class="f">Shown at the top of the app<input id="nName" required maxlength="40" placeholder="Rasha's calendar"></label>
+    <div class="names" id="nIdeas" role="group" aria-label="Name ideas"></div>
     <div class="acts">
       <button type="button" class="btn ghost small" id="nCancel">Cancel</button>
       <button type="submit" class="btn small">Save</button>
@@ -436,6 +453,7 @@ function vToday(){
     if(missed.length){
       h+=`<h3>Missed in the last two weeks (stays counted as not done)</h3>`+missed.sort((a,b)=>b.date.localeCompare(a.date)).map(i=>{const c=S.cats[i.cat];return `<div class="row">${icon(c.icon,c.color)}<div class="tt"><b>${esc(i.title)}</b><span class="meta">${fmt(i.date,{weekday:'short',day:'numeric',month:'short'})}</span></div><button class="btn ghost small" data-act="redo" data-id="${esc(i.id)}">Do today</button></div>`}).join('');
     }
+    if(occ.length)h+=`<button type="button" class="byebtn script" data-bye>Finish my day</button>`;
   }
   return h;
 }
@@ -691,7 +709,11 @@ applyTheme();
 /* ---------- planner name (shown at the top, editable) ---------- */
 let appName="Rasha's calendar";try{const n=localStorage.getItem('pins-name');if(n&&n.trim())appName=n.trim().slice(0,40)}catch(e){}
 function applyName(){$('#ttlT').textContent=appName;document.title=appName;$('#ttl').setAttribute('aria-label',appName+'. Tap to rename.')}
-$('#ttl').onclick=()=>{$('#nName').value=appName;$('#nameDlg').showModal();$('#nName').select()};
+$('#ttl').onclick=()=>{$('#nName').value=appName;drawIdeas();$('#nameDlg').showModal();$('#nName').select()};
+const IDEAS=["Rasha in Bloom","Rasha's calendar","Petals & Plans","Little Blooms","My Soft Days"];
+function drawIdeas(){$('#nIdeas').innerHTML=IDEAS.map(n=>`<button type="button" class="script" aria-pressed="${n===$('#nName').value.trim()}">${esc(n)}</button>`).join('')}
+$('#nIdeas').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#nName').value=b.textContent;drawIdeas()};
+$('#nName').oninput=drawIdeas;
 $('#nCancel').onclick=()=>$('#nameDlg').close();
 $('#nameF').addEventListener('submit',e=>{e.preventDefault();const v=$('#nName').value.trim();if(!v)return;appName=v.slice(0,40);try{localStorage.setItem('pins-name',appName)}catch(x){}applyName();$('#nameDlg').close()});
 applyName();
@@ -721,12 +743,25 @@ function paintLock(){
 function lockClock(){
   const n=new Date();
   $('#lockT').textContent=n.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
-  $('#lockD').textContent=n.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  if(!$('#lock').classList.contains('bye'))$('#lockD').textContent=n.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 }
 const behind=v=>['header.top','#view','#quick','nav.tabs'].forEach(s=>$(s).inert=v);
-function showLock(){lockClock();const l=$('#lock');l.classList.remove('off');l.hidden=false;behind(true);$('#lockGo').focus({preventScroll:true})}
+/* the welcome shows with the lock screen; the bye shows after "Finish my day" */
+const SAY={hi:'Welcome, Rasha',bye:'Bye, see you tomorrow'},say={...SAY};
+for(const k in say)try{const v=localStorage.getItem('pins-say-'+k);if(v&&v.trim())say[k]=v.trim().slice(0,40)}catch(e){}
+function byeText(){
+  const s=today(),occ=on(s),d=occ.filter(i=>isDone(i,s)).length;
+  return !occ.length?'Nothing was planned today.':d===occ.length?`All ${d} done today. Lovely work.`:`${d} of ${occ.length} done today.`;
+}
+function showLock(bye){
+  const l=$('#lock');l.classList.toggle('bye',!!bye);lockClock();
+  $('#lockHi').textContent=bye?say.bye:say.hi;$('#lockGo').textContent=bye?'Back to planner':'Tap to open';
+  if(bye)$('#lockD').textContent=byeText();
+  l.classList.remove('off');l.hidden=false;behind(true);$('#lockGo').focus({preventScroll:true})}
 function openLock(){const l=$('#lock');if(l.classList.contains('off'))return;l.classList.add('off');behind(false);setTimeout(()=>{if(l.classList.contains('off'))l.hidden=true},380)}
 $('#lock').onclick=openLock;
+$('#view').addEventListener('click',e=>{if(e.target.closest('[data-bye]'))showLock(true)});
+for(const k in say){const f=$('#say-'+k);f.value=say[k];f.placeholder=SAY[k];f.onchange=()=>{say[k]=f.value.trim()||SAY[k];f.value=say[k];try{localStorage.setItem('pins-say-'+k,say[k])}catch(e){}}}
 let swipeY=null;
 $('#lock').addEventListener('touchstart',e=>{swipeY=e.touches[0].clientY},{passive:true});
 $('#lock').addEventListener('touchend',e=>{if(swipeY!==null&&swipeY-e.changedTouches[0].clientY>40)openLock();swipeY=null});
