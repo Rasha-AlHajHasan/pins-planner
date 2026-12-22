@@ -134,11 +134,6 @@ textarea{height:140px;width:100%;padding:10px;font:12px/1.4 ui-monospace,monospa
 /* handwriting: Sacramento thickened a little; Aref Ruqaa covers Arabic letters */
 .script,.toprow h1{font-family:Sacramento,"Aref Ruqaa","Plus Jakarta Sans",cursive;font-weight:400;letter-spacing:0;-webkit-text-stroke:.036em currentColor;stroke-linejoin:round;line-height:1.15}
 .toprow h1{font-size:42px}
-#lockHi{display:block;font-size:42px;color:#8e2a4b;max-width:290px;overflow-wrap:anywhere;padding:4px 4px 0}
-#lock.bye{justify-content:center;gap:26px}
-#lock.bye #lockT,#lock.bye #lockQ{display:none}
-#lock.bye #lockHi{font-size:52px}
-#lock.bye #lockD{display:block;padding:6px 0 8px}
 .byebtn{display:block;margin:26px auto 8px;font-size:30px;color:var(--brand);padding:4px 16px}
 .names{display:flex;flex-wrap:wrap;gap:8px}
 .names button{font-size:27px;color:var(--brand);border:2px solid var(--line);border-radius:14px;padding:4px 14px}
@@ -151,13 +146,25 @@ body.pic #view .row{background:color-mix(in srgb,var(--bg) 80%,transparent);bord
 .range input{width:100%;height:36px;accent-color:var(--brand)}
 #setDlg .acts{position:sticky;bottom:0;background:var(--bg);padding-block:8px;margin-bottom:-12px}
 /* lock screen */
-#lock{position:fixed;inset:0;z-index:10;background:#fbf3ea center/cover no-repeat;color:#5a1530;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s ease-in,opacity .35s;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 26px)}
+#lock{position:fixed;inset:0;z-index:10;background:#fbf3ea center/cover no-repeat;color:#5a1530;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s ease-in,opacity .35s;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 26px)}
 #lock.off{transform:translateY(-100%);opacity:.4}
-#lock .paper{background:#fffaf4f2;border-radius:22px;padding:10px 24px;box-shadow:0 4px 18px #5a153026}
-#lockT{display:block;font-size:46px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-#lockD{font-weight:600;font-size:15px}
-#lockQ{font-size:44px;max-width:280px;padding:26px 24px;border:3px solid #8e2a4b;border-radius:8px;outline:2px dashed #e0a45c;outline-offset:-11px}
-#lockGo{padding:0 24px;min-height:52px;border-radius:999px;background:#8e2a4b;color:#fff;font-weight:700;box-shadow:0 4px 18px #5a153040}
+/* the message writes itself, then a small flower opens above it */
+#lockCard{position:relative;max-width:min(350px,90vw);padding:30px 26px 22px;background:#fffaf4f5;border:3px solid #8e2a4b;border-radius:16px;outline:2px dashed #e0a45c;outline-offset:-11px;box-shadow:0 6px 24px #5a153033;opacity:0}
+#lock.own #lockCard{margin-bottom:54vh}
+#lockHi{font-size:min(47px,12vw);color:#8e2a4b;overflow-wrap:anywhere}
+#lockHi span{display:inline-block;max-width:100%;clip-path:inset(-20% 110% -30% -10%)}
+#lockHi:dir(rtl) span{clip-path:inset(-20% -10% -30% 110%)}
+#lockNote{margin:8px 0 0;font-weight:600;font-size:15px}
+#lockBloom{position:absolute;left:50%;top:-31px;width:60px;height:60px;margin-left:-30px;transform:scale(0)}
+#lock.go #lockCard{animation:lockCard .5s ease-out both}
+#lock.go #lockHi span{animation:lockWrite calc(1.6s/var(--n)) calc(.35s + 1.6s/var(--n)*var(--i)) cubic-bezier(.4,.2,.6,.9) both}
+#lock.go #lockBloom{animation:lockBloom .7s 1.75s cubic-bezier(.2,.8,.3,1) both}
+@keyframes lockCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lockWrite{to{clip-path:inset(-20% -10% -30% -10%)}}
+@keyframes lockBloom{from{transform:scale(0) rotate(-120deg)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#lock.go #lockCard{animation:none;opacity:1}#lock.go #lockHi span{animation:none;clip-path:none}#lock.go #lockBloom{animation:none;transform:none}}
+/* for keyboards and screen readers; everyone else taps anywhere */
+#lockGo{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .seg button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--brand);color:var(--onbrand)}
@@ -176,9 +183,9 @@ body.pic #view .row{background:color-mix(in srgb,var(--bg) 80%,transparent);bord
 <body>
 <div id="bgpic" aria-hidden="true"></div>
 <div id="lock" hidden>
-  <div class="paper"><span class="script" id="lockHi"></span><b id="lockT"></b><span id="lockD"></span></div>
-  <div class="paper script" id="lockQ" hidden>Bloom a little every day</div>
-  <button type="button" id="lockGo">Tap to open</button>
+  <div id="lockCard"><svg id="lockBloom" viewBox="0 0 60 60" aria-hidden="true"><g fill="#d9738c" stroke="#8e2a4b" stroke-width="1.6"><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(60 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(120 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(240 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(300 30 30)"/></g><circle cx="30" cy="30" r="6.5" fill="#e0a45c" stroke="#8e2a4b" stroke-width="1.6"/></svg>
+    <div class="script" id="lockHi" dir="auto"></div><p id="lockNote" hidden></p></div>
+  <button type="button" id="lockGo">Open planner</button>
 </div>
 <script>try{if(localStorage.getItem('pins-lock')!=='off')document.getElementById('lock').hidden=false}catch(e){}</script>
 
@@ -282,17 +289,17 @@ body.pic #view .row{background:color-mix(in srgb,var(--bg) 80%,transparent);bord
     </div>
     <input type="file" id="bgFile" accept="image/*" hidden aria-label="Background picture">
     <p class="sum" id="bgMsg" role="status" style="margin:0" hidden></p>
-    <h3>Lock screen</h3>
+    <h3>Welcome screen</h3>
     <label class="swi">Show it when the app opens<input type="checkbox" role="switch" id="lockOn"></label>
     <div class="lockrow">
-      <div id="lockPrev" role="img" aria-label="Current lock screen picture"></div>
+      <div id="lockPrev" role="img" aria-label="Current welcome screen picture"></div>
       <div>
         <button type="button" class="btn small" id="lockPick">Choose picture</button>
         <button type="button" class="btn ghost small" id="lockReset">Use the flowers</button>
         <button type="button" class="btn ghost small" id="lockShow">Preview</button>
       </div>
     </div>
-    <input type="file" id="lockFile" accept="image/*" hidden aria-label="Lock screen picture">
+    <input type="file" id="lockFile" accept="image/*" hidden aria-label="Welcome screen picture">
     <p class="sum" id="lockMsg" role="status" style="margin:0">Your picture stays on this device only.</p>
     <div class="acts"><button type="submit" class="btn small">Done</button></div>
   </form>
@@ -738,12 +745,7 @@ function picStore(kind,key,val){
 function paintLock(){
   const u=`url("${lockPic||LOCK_ART}")`;
   $('#lock').style.backgroundImage=u;$('#lockPrev').style.backgroundImage=u;
-  $('#lockQ').hidden=!!lockPic;$('#lockReset').hidden=!lockPic;$('#lockOn').checked=lockOn;
-}
-function lockClock(){
-  const n=new Date();
-  $('#lockT').textContent=n.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
-  if(!$('#lock').classList.contains('bye'))$('#lockD').textContent=n.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  $('#lock').classList.toggle('own',!!lockPic);$('#lockReset').hidden=!lockPic;$('#lockOn').checked=lockOn;
 }
 const behind=v=>['header.top','#view','#quick','nav.tabs'].forEach(s=>$(s).inert=v);
 /* the welcome shows with the lock screen; the bye shows after "Finish my day" */
@@ -753,19 +755,30 @@ function byeText(){
   const s=today(),occ=on(s),d=occ.filter(i=>isDone(i,s)).length;
   return !occ.length?'Nothing was planned today.':d===occ.length?`All ${d} done today. Lovely work.`:`${d} of ${occ.length} done today.`;
 }
-function showLock(bye){
-  const l=$('#lock');l.classList.toggle('bye',!!bye);lockClock();
-  $('#lockHi').textContent=bye?say.bye:say.hi;$('#lockGo').textContent=bye?'Back to planner':'Tap to open';
-  if(bye)$('#lockD').textContent=byeText();
-  l.classList.remove('off');l.hidden=false;behind(true);$('#lockGo').focus({preventScroll:true})}
-function openLock(){const l=$('#lock');if(l.classList.contains('off'))return;l.classList.add('off');behind(false);setTimeout(()=>{if(l.classList.contains('off'))l.hidden=true},380)}
+/* the welcome opens the planner by itself; the bye stays until a tap */
+const WELCOME_MS=3600;let lockTimer=0,lockRun=0;
+async function showLock(bye){
+  const l=$('#lock'),run=++lockRun;clearTimeout(lockTimer);
+  l.classList.toggle('bye',!!bye);l.classList.remove('off','go');
+  const words=(bye?say.bye:say.hi).split(/\s+/);
+  $('#lockHi').style.setProperty('--n',words.length);
+  $('#lockHi').innerHTML=words.map((t,i)=>`<span style="--i:${i}">${esc(t)}</span>`).join(' ');
+  $('#lockGo').textContent=bye?'Back to planner':'Open planner';
+  $('#lockNote').hidden=!bye;if(bye)$('#lockNote').textContent=byeText()+' Tap to go back.';
+  l.hidden=false;behind(true);$('#lockGo').focus({preventScroll:true});
+  /* wait briefly for the handwriting font, so it does not swap mid-word */
+  await Promise.race([document.fonts.load('54px Sacramento').catch(()=>{}),new Promise(r=>setTimeout(r,1200))]);
+  if(run!==lockRun||l.classList.contains('off'))return;
+  void l.offsetWidth;l.classList.add('go');
+  if(!bye)lockTimer=setTimeout(openLock,WELCOME_MS);
+}
+function openLock(){const l=$('#lock');if(l.classList.contains('off'))return;clearTimeout(lockTimer);l.classList.add('off');behind(false);setTimeout(()=>{if(l.classList.contains('off'))l.hidden=true},380)}
 $('#lock').onclick=openLock;
 $('#view').addEventListener('click',e=>{if(e.target.closest('[data-bye]'))showLock(true)});
 for(const k in say){const f=$('#say-'+k);f.value=say[k];f.placeholder=SAY[k];f.onchange=()=>{say[k]=f.value.trim()||SAY[k];f.value=say[k];try{localStorage.setItem('pins-say-'+k,say[k])}catch(e){}}}
 let swipeY=null;
 $('#lock').addEventListener('touchstart',e=>{swipeY=e.touches[0].clientY},{passive:true});
 $('#lock').addEventListener('touchend',e=>{if(swipeY!==null&&swipeY-e.changedTouches[0].clientY>40)openLock();swipeY=null});
-setInterval(()=>{if(!$('#lock').hidden)lockClock()},5000);
 /* back again after five minutes away, unless something is being typed */
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){hiddenAt=Date.now();return}
