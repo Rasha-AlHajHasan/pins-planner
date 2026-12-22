@@ -20,6 +20,7 @@ Built as a single-file web app (no framework, no build step). On iPhone you add 
 - **Reminders.** An in-app banner while the app is open, plus alarms in the calendar export so iPhone Calendar notifies you even when the app is closed.
 - **Phone calendar export.** Generates an `.ics` file (RFC 5545) with repeating events (`RRULE`) and alarms (`VALARM`).
 - **Welcome and bye messages.** Handwritten on the welcome screen and after "Finish my day"; both can be reworded in Settings, in English or Arabic.
+- **Painted calendar page.** The month sits in the sky of an oil-style landscape that changes with the season.
 - **App background.** A line-flower pattern sits behind the planner. Swap in your own picture, set its strength, or turn it off in Settings.
 - **Welcome screen.** A floral splash where the welcome message writes itself, then the planner opens. Tap to skip. Pick your own picture in Settings; it is resized and kept in IndexedDB on the device, never uploaded. It is a cover, not a password.
 - **Light, dark or auto theme.** In Settings; Auto follows the phone's setting. The choice is remembered.
