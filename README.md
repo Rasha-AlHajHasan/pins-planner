@@ -18,6 +18,7 @@ Built as a single-file web app (no framework, no build step). On iPhone you add 
 - **Pinned calendar.** Each day shows a pin per category. A bright pin means everything in that category was done; a faded pin means something was missed.
 - **Weekly stats.** Completion rate, the category you worked on most, minutes per category, a day-by-day breakdown and a list of what wasn't done.
 - **Reminders.** An in-app banner while the app is open, plus alarms in the calendar export so iPhone Calendar notifies you even when the app is closed.
+- **Backup and restore.** One file with every tab, item, tick, setting and picture, saved through the iPhone share sheet or as a download. Restoring checks the file, shows what will be replaced, and can be undone.
 - **Phone calendar export.** Generates an `.ics` file (RFC 5545) with repeating events (`RRULE`) and alarms (`VALARM`).
 - **Welcome and bye messages.** Handwritten on the welcome screen and after "Finish my day"; both can be reworded in Settings, in English or Arabic.
 - **Painted calendar page.** The month sits in the sky of an oil-style landscape that changes with the season.

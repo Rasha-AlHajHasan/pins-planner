@@ -207,6 +207,8 @@ body.calpage .cell:not(.now) .n{text-shadow:0 0 3px var(--halo),0 0 6px var(--ha
 @media(prefers-reduced-motion:reduce){#lock.go #lockCard{animation:none;opacity:1}#lock.go #lockHi span{animation:none;clip-path:none}}
 /* for keyboards and screen readers; everyone else taps anywhere */
 #lockGo{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bakbtns{display:flex;flex-wrap:wrap;gap:8px}
+.bakask{margin-top:10px;padding:14px;border-radius:14px;background:var(--card);display:grid;gap:12px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .seg button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--brand);color:var(--onbrand)}
@@ -318,6 +320,21 @@ body.calpage .cell:not(.now) .n{text-shadow:0 0 3px var(--halo),0 0 6px var(--ha
     <h2>Settings</h2>
     <h3>Theme</h3>
     <div class="seg" id="themeSeg"></div>
+    <div id="bakW">
+      <h3>Backup</h3>
+      <p class="sum" id="bakLast" style="margin:0 0 8px"></p>
+      <div class="bakbtns">
+        <button type="button" class="btn small" id="bakSave">Save backup</button>
+        <button type="button" class="btn ghost small" id="bakPick">Restore from a file</button>
+        <button type="button" class="btn ghost small" id="bakUndo" hidden>Undo last restore</button>
+      </div>
+      <input type="file" id="bakFile" accept=".json,application/json" hidden aria-label="Backup file">
+      <div id="bakAsk" class="bakask" role="group" aria-label="Confirm restore" hidden>
+        <p id="bakSum" style="margin:0"></p>
+        <div class="bakbtns"><button type="button" class="btn small" id="bakYes">Replace with backup</button><button type="button" class="btn ghost small" id="bakNo">Cancel</button></div>
+      </div>
+      <p class="sum" id="bakMsg" role="status" style="margin:8px 0 0" hidden></p>
+    </div>
     <h3>Messages</h3>
     <label class="f">Welcome message<input id="say-hi" maxlength="40"></label>
     <label class="f">Bye message<input id="say-bye" maxlength="40"></label>
@@ -884,7 +901,7 @@ async function shrink(file){
   }finally{URL.revokeObjectURL(url)}
 }
 const lockMsg=t=>$('#lockMsg').textContent=t;
-$('#setBtn').onclick=()=>{bgMsg('');lockMsg('Your picture stays on this device only.');$('#setDlg').showModal()};
+$('#setBtn').onclick=()=>{bakOpen();bgMsg('');lockMsg('Your picture stays on this device only.');$('#setDlg').showModal()};
 $('#lockOn').onchange=e=>{lockOn=e.target.checked;try{localStorage.setItem('pins-lock',lockOn?'on':'off')}catch(x){}};
 $('#lockPick').onclick=()=>$('#lockFile').click();
 $('#lockFile').onchange=async e=>{
@@ -943,6 +960,83 @@ picStore('get','bg').then(p=>{if(typeof p==='string'&&p.startsWith('data:image/'
 let tt;
 function toast(t,undo){$('#toastT').textContent=t;$('#toastU').hidden=!undo;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000)}
 $('#toastU').onclick=()=>{if(lastDel){put(lastDel.col,lastDel.id,lastDel.data);lastDel=null}$('#toast').hidden=true};
+
+/* ---------- backup: one file with everything, made and read on the device ---------- */
+const BAK_KEYS=['pins-name','pins-theme','pins-lock','pins-bg','pins-bg-op','pins-say-hi','pins-say-bye'];
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const bakMsg=t=>{$('#bakMsg').textContent=t;$('#bakMsg').hidden=!t};
+let bakNew=null;
+function makeBackup(){
+  const settings={};for(const k of BAK_KEYS){const v=localStorage.getItem(k);if(v!==null)settings[k]=v}
+  return {app:'pins-planner',version:1,saved:new Date().toISOString(),data:{cats:S.cats,items:S.items,done:S.done},settings,pictures:{lock:lockPic,bg:bgPic}};
+}
+/* keep only what the planner understands, so a damaged or edited file cannot break it */
+function readBackup(txt){
+  let o;try{o=JSON.parse(txt)}catch(e){return null}
+  if(!isObj(o)||o.app!=='pins-planner'||!isObj(o.data)||!isObj(o.data.cats)||!isObj(o.data.items)||!isObj(o.data.done))return null;
+  const str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=v=>Number.isFinite(v)?v:0;
+  const pick=(m,f)=>Object.fromEntries(Object.entries(m).filter(([,v])=>isObj(v)).map(([k,v])=>[k,f(v)]).filter(([,v])=>v));
+  const cats=pick(o.data.cats,c=>str(c.name,40).trim()&&{name:str(c.name,40),color:okColor(c.color),icon:okIcon(c.icon),kind:kindOf(c),order:num(c.order)});
+  const items=pick(o.data.items,i=>isDate(i.date)&&Object.hasOwn(cats,i.cat)&&{title:str(i.title,300),sub:str(i.sub,300),cat:i.cat,date:i.date,
+    rep:Object.hasOwn(REP,i.rep)?i.rep:'none',time:isTime(i.time)?i.time:'',to:isTime(i.to)?i.to:'',min:num(i.min),remind:Number.isFinite(i.remind)?i.remind:null,
+    ...(isDate(i.end)?{end:i.end}:{}),...(i.redone===true?{redone:true}:{}),...(typeof i.created==='string'?{created:str(i.created,40)}:{})});
+  const done=Object.fromEntries(Object.entries(o.data.done).filter(([d,v])=>isDate(d)&&isObj(v)).map(([d,v])=>[d,Object.fromEntries(Object.entries(v).map(([k,x])=>[k,x===true]))]));
+  if(!Object.keys(cats).length)return null;
+  const settings={};if(isObj(o.settings))for(const k of BAK_KEYS)if(typeof o.settings[k]==='string')settings[k]=o.settings[k].slice(0,60);
+  const pic=p=>typeof p==='string'&&/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(p)?p:null;
+  return {saved:str(o.saved,40),data:{cats,items,done},settings,pictures:{lock:pic(o.pictures?.lock),bg:pic(o.pictures?.bg)}};
+}
+async function applyBackup(b){
+  for(const k of ['lock','bg'])b.pictures[k]?await picStore('set',k,b.pictures[k]):await picStore('del',k);
+  localStorage.setItem(LS,JSON.stringify(b.data));
+  for(const k of BAK_KEYS)k in b.settings?localStorage.setItem(k,b.settings[k]):localStorage.removeItem(k);
+  localStorage.setItem('pins-defaults-v2','1');localStorage.setItem('pins-defaults-v3','1');
+}
+function bakLast(){
+  let t='';try{t=localStorage.getItem('pins-backup-at')||''}catch(e){}
+  const when=t&&!isNaN(new Date(t))?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
+  $('#bakLast').textContent=(when?'Last backup: '+when+'.':'No backup yet.')+' Your planner is saved only on this device, so keep a copy in Files or iCloud Drive.';
+}
+function bakOpen(){
+  $('#bakW').hidden=!!window.claude?.use;bakNew=null;$('#bakAsk').hidden=true;bakMsg('');bakLast();
+  picStore('get','undo').then(u=>{$('#bakUndo').hidden=!u}).catch(()=>{});
+}
+$('#bakSave').onclick=async()=>{
+  const name='planner-backup-'+today()+'.json',file=new File([JSON.stringify(makeBackup())],name,{type:'application/json'});
+  try{
+    /* on a phone the share sheet offers "Save to Files"; on a computer it downloads */
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});
+    else{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
+    try{localStorage.setItem('pins-backup-at',new Date().toISOString())}catch(e){}
+    bakLast();bakMsg('Backup made: '+name);
+  }catch(e){bakMsg(e?.name==='AbortError'?'Backup not saved.':'The backup could not be saved. Try again.')}
+};
+$('#bakPick').onclick=()=>$('#bakFile').click();
+$('#bakFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  bakNew=null;$('#bakAsk').hidden=true;bakMsg('');
+  const b=f.size<4e7?await f.text().then(readBackup).catch(()=>null):null;
+  if(!b){bakMsg('This is not a planner backup, or the file is damaged. Nothing was changed.');return}
+  bakNew=b;const n=o=>plural(Object.keys(o.cats).length,'tab')+' and '+plural(Object.keys(o.items).length,'item');
+  const d=new Date(b.saved),when=isNaN(d)?'':' from '+d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+  $('#bakSum').textContent=`This backup${when} has ${n(b.data)}. It will replace the ${n(S)} on this device.`;
+  $('#bakAsk').hidden=false;$('#bakYes').focus();
+};
+$('#bakNo').onclick=()=>{bakNew=null;$('#bakAsk').hidden=true;bakMsg('Nothing was changed.')};
+$('#bakYes').onclick=async()=>{
+  if(!bakNew)return;const b=bakNew,old=makeBackup();bakNew=null;$('#bakYes').disabled=true;
+  try{await picStore('set','undo',old)}catch(e){$('#bakYes').disabled=false;$('#bakAsk').hidden=true;bakMsg('Could not restore. Nothing was changed.');return}
+  try{await applyBackup(b);sessionStorage.setItem('pins-told','Backup restored');location.reload()}
+  catch(e){try{await applyBackup(old)}catch(x){}$('#bakYes').disabled=false;$('#bakAsk').hidden=true;bakMsg('Could not restore, so your planner was put back as it was.')}
+};
+$('#bakUndo').onclick=async()=>{
+  try{
+    const u=await picStore('get','undo');if(!u)return;
+    await applyBackup(u);await picStore('del','undo');sessionStorage.setItem('pins-told','Restore undone');location.reload();
+  }catch(e){bakMsg('Could not undo. Try again.')}
+};
+try{const t=sessionStorage.getItem('pins-told');if(t){sessionStorage.removeItem('pins-told');setTimeout(()=>toast(t),600)}}catch(e){}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
