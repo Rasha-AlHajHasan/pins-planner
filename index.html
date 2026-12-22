@@ -177,21 +177,18 @@ body.calpage .cell:not(.now) .n{text-shadow:0 0 3px var(--halo),0 0 6px var(--ha
 /* lock screen */
 #lock{position:fixed;inset:0;z-index:10;background:#fbf3ea center/cover no-repeat;color:#5a1530;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s ease-in,opacity .35s;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 26px)}
 #lock.off{transform:translateY(-100%);opacity:.4}
-/* the message writes itself, then a small flower opens above it */
-#lockCard{position:relative;max-width:min(350px,90vw);padding:30px 26px 22px;background:#fffaf4f5;border:3px solid #8e2a4b;border-radius:16px;outline:2px dashed #e0a45c;outline-offset:-11px;box-shadow:0 6px 24px #5a153033;opacity:0}
-#lock.own #lockCard{margin-bottom:54vh}
-#lockHi{font-size:min(47px,12vw);color:#8e2a4b;overflow-wrap:anywhere}
-#lockHi span{display:inline-block;max-width:100%;clip-path:inset(-20% 110% -30% -10%)}
-#lockHi:dir(rtl) span{clip-path:inset(-20% -10% -30% 110%)}
+/* the message writes itself straight on the picture; the pale glow keeps it readable */
+#lockCard{max-width:min(420px,92vw);opacity:0;text-shadow:0 0 3px #fff8f0,0 0 6px #fff8f0,0 0 10px #fff8f0,0 0 14px #fff8f0}
+#lock.own #lockCard{margin-bottom:54vh;text-shadow:0 0 2px #fff8f0,0 0 3px #fff8f0,0 0 3px #fff8f0,0 0 5px #fff8f0,0 0 5px #fff8f0,0 0 5px #fff8f0,0 0 8px #fff8f0,0 0 8px #fff8f0,0 0 8px #fff8f0,0 0 12px #fff8f0,0 0 12px #fff8f0,0 0 16px #fff8f0}
+#lockHi{font-size:min(68px,17vw);line-height:1.15;color:#7a1f3e;overflow-wrap:anywhere}
+#lockHi span{display:inline-block;max-width:100%;clip-path:inset(-40% 110% -40% -20%)}
+#lockHi:dir(rtl) span{clip-path:inset(-40% -20% -40% 110%)}
 #lockNote{margin:8px 0 0;font-weight:600;font-size:15px}
-#lockBloom{position:absolute;left:50%;top:-31px;width:60px;height:60px;margin-left:-30px;transform:scale(0)}
 #lock.go #lockCard{animation:lockCard .5s ease-out both}
 #lock.go #lockHi span{animation:lockWrite calc(1.6s/var(--n)) calc(.35s + 1.6s/var(--n)*var(--i)) cubic-bezier(.4,.2,.6,.9) both}
-#lock.go #lockBloom{animation:lockBloom .7s 1.75s cubic-bezier(.2,.8,.3,1) both}
 @keyframes lockCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes lockWrite{to{clip-path:inset(-20% -10% -30% -10%)}}
-@keyframes lockBloom{from{transform:scale(0) rotate(-120deg)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){#lock.go #lockCard{animation:none;opacity:1}#lock.go #lockHi span{animation:none;clip-path:none}#lock.go #lockBloom{animation:none;transform:none}}
+@keyframes lockWrite{to{clip-path:inset(-40% -20% -40% -20%)}}
+@media(prefers-reduced-motion:reduce){#lock.go #lockCard{animation:none;opacity:1}#lock.go #lockHi span{animation:none;clip-path:none}}
 /* for keyboards and screen readers; everyone else taps anywhere */
 #lockGo{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -213,8 +210,7 @@ body.calpage .cell:not(.now) .n{text-shadow:0 0 3px var(--halo),0 0 6px var(--ha
 <div id="bgpic" aria-hidden="true"></div>
 <div id="calpic" aria-hidden="true"></div>
 <div id="lock" hidden>
-  <div id="lockCard"><svg id="lockBloom" viewBox="0 0 60 60" aria-hidden="true"><g fill="#d9738c" stroke="#8e2a4b" stroke-width="1.6"><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(0 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(60 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(120 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(180 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(240 30 30)"/><ellipse cx="30" cy="15" rx="8.5" ry="13" transform="rotate(300 30 30)"/></g><circle cx="30" cy="30" r="6.5" fill="#e0a45c" stroke="#8e2a4b" stroke-width="1.6"/></svg>
-    <div class="script" id="lockHi" dir="auto"></div><p id="lockNote" hidden></p></div>
+  <div id="lockCard"><div class="script" id="lockHi" dir="auto"></div><p id="lockNote" hidden></p></div>
   <button type="button" id="lockGo">Open planner</button>
 </div>
 <script>try{if(localStorage.getItem('pins-lock')!=='off')document.getElementById('lock').hidden=false}catch(e){}</script>
@@ -254,6 +250,7 @@ body.calpage .cell:not(.now) .n{text-shadow:0 0 3px var(--halo),0 0 6px var(--ha
     <label class="f">Category<select id="iCat"></select></label>
     <label class="f"><span id="iTitleL">What</span><input id="iTitle" required maxlength="120"></label>
     <label class="f" id="iSubW"><span id="iSubL">Note</span><input id="iSub" maxlength="120" list="iSubList"></label>
+    <div id="iOpts" class="presets" role="group" aria-label="Choose one" hidden></div>
     <datalist id="iSubList"></datalist>
     <div class="two">
       <label class="f">Date (first day)<input id="iDate" type="date" required></label>
@@ -395,6 +392,8 @@ const ICONS={
  bolt:'<path fill="currentColor" d="M13.5 2L4 14h7l-1.5 8L20 10h-7z"/>',
  film:'<path fill="currentColor" d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path fill="currentColor" d="M3.2 7.6L19.6 3.2a1 1 0 0 1 1.2.7l.5 1.9L4.2 10.4z"/><path d="M8.5 6.2l2 2.6M13.5 4.9l2 2.6" stroke="#fff" stroke-width="1.6" opacity=".85"/>',
  sparkle:'<path fill="currentColor" d="M12 2.5c.7 4.8 2.7 6.8 7.5 7.5-4.8.7-6.8 2.7-7.5 7.5-.7-4.8-2.7-6.8-7.5-7.5 4.8-.7 6.8-2.7 7.5-7.5z"/><path fill="currentColor" d="M19 15.5c.3 2 1.2 2.9 3.2 3.2-2 .3-2.9 1.2-3.2 3.2-.3-2-1.2-2.9-3.2-3.2 2-.3 2.9-1.2 3.2-3.2z"/>',
+ quran:'<path fill="currentColor" d="M2.5 4.5c3.4-1.3 6.6-1 9 1v10.3c-2.4-2-5.6-2.3-9-1zM21.5 4.5c-3.4-1.3-6.6-1-9 1v10.3c2.4-2 5.6-2.3 9-1z"/><path d="M6 21.5l12-5M18 21.5l-12-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 8.3c1.500-.3 2.800-.1 4 .5M19 8.300c-1.500-.3-2.800-.1-4 .5" stroke="#fff" stroke-width="1.300" stroke-linecap="round" fill="none" opacity=".85"/>',
+ house:'<path fill="currentColor" d="M12 2.500L1.800 11.500H5V20a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 20v-8.500h3.200z"/><path fill="#fff" opacity=".85" d="M12 18.300s-3.600-2.200-3.600-4.500a1.900 1.900 0 0 1 3.600-.9 1.900 1.900 0 0 1 3.600.9c0 2.300-3.600 4.500-3.600 4.500z"/>',
  cap:'<path fill="currentColor" d="M12 4L1.5 9 12 14l8.5-4v6h2V9z"/><path fill="currentColor" d="M5.5 12.5v4c0 1.7 3 3 6.5 3s6.5-1.3 6.5-3v-4L12 15.6z"/>'
 };
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(String(c))?c:'#5b6475';
@@ -411,12 +410,14 @@ const KINDS={
   study:{label:'Studying',title:'What to study',tph:'e.g. Chapter 4 exercises',sub:'Subject',sph:'e.g. Math, Biology',subStat:'By subject'},
   reading:{label:'Reading',title:'Reading goal',tph:'e.g. Read 10 minutes',sub:'Book',sph:'e.g. Atomic Habits',subStat:'By book'},
   care:{label:'Self care',title:'Routine',tph:'e.g. Night skincare',sub:'Products or steps',sph:'e.g. Cleanser, serum, moisturizer',subStat:'By routine'},
-  movie:{label:'Watching',title:'Movie or series',tph:'e.g. Pride and Prejudice',sub:'Genre or platform',sph:'e.g. Romance · Netflix',subStat:'By title'}
+  quran:{label:'Quran',title:'Quran goal',tph:'e.g. Read 2 pages',sub:'Surah or juz',sph:'e.g. Al-Kahf, Juz 15',subStat:'By surah or juz'},
+  home:{label:'Home',title:'Home task',tph:'e.g. Clean the kitchen',sub:'Cleaning or cooking',sph:'Tap one below or type your own',subStat:'By type',opts:['Cleaning','Cooking']},
+  movie:{label:'Movies',title:'Movie or series',tph:'e.g. Pride and Prejudice',sub:'Genre or platform',sph:'e.g. Romance · Netflix',subStat:'By title'}
 };
 const kindOf=c=>{
   if(c&&Object.hasOwn(KINDS,c.kind))return c.kind;
   const n=String(c?.name||'').toLowerCase();
-  return /stud|class|course|exam|uni/.test(n)?'study':/read|book/.test(n)?'reading':/work|job|office/.test(n)?'work':/care|skin|face|beauty|spa/.test(n)?'care':/movie|film|watch|series|tv/.test(n)?'movie':'general';
+  return /qur|قر[آا]ن/.test(n)?'quran':/^home$|house|clean|cook/.test(n)?'home':/stud|class|course|exam|uni/.test(n)?'study':/read|book/.test(n)?'reading':/work|job|office/.test(n)?'work':/care|skin|face|beauty|spa/.test(n)?'care':/movie|film|watch|series|tv/.test(n)?'movie':'general';
 };
 const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
 /* minutes an item takes: from–to if both are set, else the minutes field */
@@ -495,9 +496,9 @@ function vToday(){
   return h;
 }
 
-const DEFAULT_CATS=[['Work','#2f6bff','fish','work'],['Studying','#0bb0c4','cap','study'],['Reading','#8b4dff','flower','reading'],['Self care','#ff4f9a','sparkle','care'],['Watching','#f0a000','film','movie']];
+const DEFAULT_CATS=[['Work','#2f6bff','fish','work'],['Studying','#0bb0c4','cap','study'],['Reading','#8b4dff','flower','reading'],['Self care','#ff4f9a','sparkle','care'],['Quran','#18a864','quran','quran'],['Home','#9a6b43','house','home'],['Movies','#f0a000','film','movie']];
 function emptyStart(){
-  const P=[...DEFAULT_CATS,['Health','#18a864','heart','general'],['Home','#9a6b43','sun','general']];
+  const P=[...DEFAULT_CATS,['Health','#ff6a3d','heart','general']];
   return `<div class="empty"><h2 style="margin-top:0">Start with a category</h2><p>Each category gets its own color and pin on the calendar. Tap one to add it, or make your own.</p>
   <div class="presets">${P.map(p=>`<button class="chip" style="--c:${p[1]}" data-act="preset" data-p="${esc(JSON.stringify(p))}">${icon(p[2],p[1])}${p[0]}</button>`).join('')}<button class="chip add" data-act="newcat">+ New category</button></div></div>`;
 }
@@ -621,8 +622,13 @@ function kindFields(){
   $('#iTitleL').textContent=K.title;$('#iTitle').placeholder=K.tph;
   $('#iSubL').textContent=K.sub;$('#iSub').placeholder=K.sph;
   const seen=[...new Set(itemList().filter(i=>i.cat===cid&&i.sub).map(i=>String(i.sub)))].slice(0,40);
+  $('#iOpts').innerHTML=(K.opts||[]).map(o=>`<button type="button" class="chip" data-opt="${o}">${o}</button>`).join('');$('#iOpts').hidden=!K.opts;optSel();
   $('#iSubList').innerHTML=seen.map(s=>`<option value="${esc(s)}"></option>`).join('');
 }
+/* ready-made answers, such as Cleaning or Cooking for the Home tab */
+const optSel=()=>document.querySelectorAll('#iOpts button').forEach(b=>{const v=b.dataset.opt===$('#iSub').value.trim();b.classList.toggle('sel',v);b.setAttribute('aria-pressed',v)});
+$('#iOpts').onclick=e=>{const o=e.target.closest('[data-opt]')?.dataset.opt;if(o){$('#iSub').value=$('#iSub').value===o?'':o;optSel()}};
+$('#iSub').addEventListener('input',optSel);
 function durNote(){
   const f=$('#iTime').value,t=$('#iTo').value,n=$('#iDur');
   $('#iMinW').hidden=!!(f&&t);
@@ -778,7 +784,8 @@ function picStore(kind,key,val){
 }
 function paintLock(){
   const u=`url("${lockPic||LOCK_ART}")`;
-  $('#lock').style.backgroundImage=u;$('#lockPrev').style.backgroundImage=u;
+  /* the flowers are busy, so they are paled a little behind the message */
+  $('#lock').style.backgroundImage=lockPic?u:'linear-gradient(#fbf3ea99,#fbf3ea99),'+u;$('#lockPrev').style.backgroundImage=u;
   $('#lock').classList.toggle('own',!!lockPic);$('#lockReset').hidden=!lockPic;$('#lockOn').checked=lockOn;
 }
 const behind=v=>['header.top','#view','#quick','nav.tabs'].forEach(s=>$(s).inert=v);
@@ -940,17 +947,25 @@ setInterval(checkReminders,30000);setTimeout(checkReminders,3000);
 let lastToday=today();
 setInterval(()=>{const t=today();if(t!==lastToday){if(ui.day===lastToday)ui.day=t;lastToday=t;render()}},60000);
 
-/* add the starter tabs once per device: on a fresh start all five,
+/* add the starter tabs once per device: on a fresh start all of them,
    on an existing planner only the types it doesn't have yet */
 function addDefaults(){
-  try{if(localStorage.getItem('pins-defaults-v2'))return}catch(e){return}
-  const have=new Set(catList().map(kindOf));let n=catList().length;
+  let v2,v3;
+  try{v2=localStorage.getItem('pins-defaults-v2');v3=localStorage.getItem('pins-defaults-v3')}catch(e){return}
+  if(v3)return;
+  /* tabs made before these types existed: keep them and their items, just move them to the new type */
+  for(const c of Object.values(S.cats)){
+    if(c.kind==='movie'&&c.name==='Watching')c.name='Movies';
+    if(c.kind==='general'){const k=kindOf({name:c.name});if(k==='home'||k==='quran')c.kind=k}
+  }
+  const have=new Set(catList().map(kindOf));let n=Math.max(-1,...catList().map(c=>c.order??0))+1;
   for(const [name,color,ic,kind] of DEFAULT_CATS){
-    if(have.has(kind))continue;
+    /* a starter tab deleted earlier stays deleted; only the newly added ones come in */
+    if(have.has(kind)||(v2&&!['quran','home','movie'].includes(kind)))continue;
     S.cats[uid('c')]={name,color,icon:ic,kind,order:n++};
   }
   saveLocal();
-  try{localStorage.setItem('pins-defaults-v2','1')}catch(e){}
+  try{localStorage.setItem('pins-defaults-v2','1');localStorage.setItem('pins-defaults-v3','1')}catch(e){}
 }
 
 /* ---------- boot ---------- */
