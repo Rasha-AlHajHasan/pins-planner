@@ -56,10 +56,26 @@ h3{font-size:13px;color:var(--soft);font-weight:700;margin:18px 0 6px}
 .on+.tt b{text-decoration:line-through;color:var(--soft)}
 .meta{font-size:13px;color:var(--soft)}
 .miss{color:var(--acc);font-weight:700}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;border:2px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
-.chip.sel{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 14%,transparent)}
-.chip.add{border-style:dashed;color:var(--soft)}
+/* painted labels: a brush stroke in the tab's color, pale until it is picked */
+:root{--b1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cg opacity='.9'%3E%3Cpath d='M15 12Q60 5 110 7T178 9Q188 28 180 50Q130 56 90 53T17 50Q7 32 15 12zM15.9 7.6Q67.9 3.3 120 2.2T179.3 6.1Q150 10.8 110 11.8T15.9 7.6zM12.6 12.8Q75.5 8.3 120 6.9T175.2 9.2Q150 13.1 110 14.8T12.6 12.8zM11 15.9Q60.7 12.4 120 10.7T190.3 13.7Q150 17.7 110 18.6T11 15.9zM11.7 20.8Q76.5 17 120 14.3T174.7 16.3Q150 20.5 110 22.7T11.7 20.8zM6.4 23.7Q62.4 18.7 120 17.9T191.5 20.1Q150 24.6 110 26.8T6.4 23.7zM5.6 27.4Q78.4 24.1 120 22.3T180.6 25.3Q150 29.1 110 30T5.6 27.4zM6 32.5Q65.8 28.4 120 25.3T193.9 28.8Q150 33.5 110 34.7T6 32.5zM9.5 36.2Q61.8 31.6 120 29.2T179.3 31.6Q150 36.2 110 38.5T9.5 36.2zM6.2 39.1Q77.6 34.2 120 33.3T188.2 36.6Q150 40.9 110 42T6.2 39.1zM11.3 43.4Q65.6 38.6 120 37.1T186.2 39.2Q150 43.5 110 45.9T11.3 43.4zM13.1 47Q74.3 42.8 120 40.6T187.2 44.2Q150 48.9 110 50T13.1 47zM12 51.3Q60.6 47.3 120 45.1T183.4 47.1Q150 51.1 110 53.2T12 51.3zM14.3 54Q66 49.8 120 49.1T182.9 52.1Q150 55.9 110 56.9T14.3 54z'/%3E%3C/g%3E%3Cpath d='M62.4 7Q111.1 4.6 159.7 6Q111.1 8.2 62.4 7zM74.2 14.7Q110.7 12.5 147.1 13.7Q110.7 15.7 74.2 14.7zM37.5 22.3Q78.6 20.7 119.7 21.3Q78.6 23.1 37.5 22.3zM47.4 26.2Q97.7 23.9 148 25.2Q97.7 27.3 47.4 26.2zM51.7 37.7Q98.5 34.7 145.3 36.7Q98.5 39.1 51.7 37.7zM41.9 41.5Q78.2 38.7 114.5 40.5Q78.2 42.9 41.9 41.5zM69.8 45.3Q120.7 43.1 171.6 44.3Q120.7 46.5 69.8 45.3zM41.6 49.2Q84.2 46.5 126.7 48.2Q84.2 50.5 41.6 49.2z'/%3E%3C/svg%3E");--b2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cg opacity='.9'%3E%3Cpath d='M15 12Q60 5 110 7T178 9Q188 28 180 50Q130 56 90 53T17 50Q7 32 15 12zM16.2 8.1Q61.2 3.4 120 2.3T185.5 5.9Q150 10.6 110 11.7T16.2 8.1zM15.3 12.5Q72.6 8.3 120 6.3T169.6 9.3Q150 13.8 110 15.3T15.3 12.5zM10.4 17Q69.5 11.9 120 10.1T187.3 12.2Q150 16.8 110 19.2T10.4 17zM7.7 19.7Q77.8 15.4 120 13.9T186.6 16.8Q150 21.4 110 23.1T7.7 19.7zM8.8 23.9Q60.7 20.4 120 18.3T192.8 20.8Q150 24.8 110 26.3T8.8 23.9zM8.8 27.5Q76.1 22.8 120 21.6T179 24.8Q150 29.4 110 30.8T8.8 27.5zM6.8 31.1Q68.8 26.1 120 25.7T190.2 29.4Q150 33.7 110 34.3T6.8 31.1zM10 35.3Q63.1 30.7 120 29.6T192.4 31.9Q150 36.2 110 38.1T10 35.3zM6 38.7Q77 33.4 120 33T194.3 35.4Q150 40 110 42.3T6 38.7zM7.9 42.6Q74.7 37.3 120 36.8T186.2 40.2Q150 44.9 110 46.2T7.9 42.6zM13.6 46.2Q76.5 41.7 120 41.1T187.5 44Q150 48.3 110 49.6T13.6 46.2zM14.6 51Q78.4 46 120 44.6T178.4 46.8Q150 51.4 110 53.7T14.6 51zM17.3 55.1Q62 50.7 120 48.3T184.2 52.4Q150 57.1 110 57.7T17.3 55.1z'/%3E%3C/g%3E%3Cpath d='M59.6 7Q87.2 5.6 114.9 6Q87.2 7.7 59.6 7zM86.3 10.8Q123.3 8.7 160.4 9.8Q123.3 11.9 86.3 10.8zM35.5 14.7Q74.2 12.7 112.9 13.7Q74.2 15.7 35.5 14.7zM72.4 22.3Q117.4 19.4 162.4 21.3Q117.4 23.8 72.4 22.3zM42 26.2Q90.9 24.3 139.8 25.2Q90.9 27.1 42 26.2zM66.1 33.8Q119.7 31.4 173.2 32.8Q119.7 35 66.1 33.8zM63.9 37.7Q112.6 35.1 161.3 36.7Q112.6 38.9 63.9 37.7zM24.8 53Q53.4 50.8 82.1 52Q53.4 54.1 24.8 53z'/%3E%3C/svg%3E");--b3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cg opacity='.9'%3E%3Cpath d='M15 12Q60 5 110 7T178 9Q188 28 180 50Q130 56 90 53T17 50Q7 32 15 12zM18.1 7.7Q64.2 4.1 120 2.9T180.1 5.6Q150 9.7 110 11.1T18.1 7.7zM12.4 13.1Q61.3 9 120 6.7T180.8 9.8Q150 14 110 15T12.4 13.1zM12 16.9Q62.2 12.5 120 10.8T186.1 13.9Q150 17.7 110 18.5T12 16.9zM9.8 19.9Q68.5 15.5 120 14.2T192.5 17.3Q150 21.6 110 22.8T9.8 19.9zM8.3 24.4Q62.4 20.6 120 18.7T191.3 20.7Q150 24.3 110 25.9T8.3 24.4zM7.2 27Q70.6 23.4 120 22.2T183.6 25.1Q150 29.1 110 30.2T7.2 27zM9.2 31.3Q68.8 27.2 120 26T192.8 29.1Q150 33.1 110 34T9.2 31.3zM8.5 35.7Q69.5 31.2 120 29.8T177.2 31.8Q150 35.8 110 37.8T8.5 35.7zM9.2 39.4Q63.9 34.7 120 33.2T193.1 37Q150 41.4 110 42.1T9.2 39.4zM10.9 42.2Q74.3 37.4 120 37.2T181.9 40.1Q150 44.4 110 45.8T10.9 42.2zM9.9 47.2Q60 43.1 120 41.3T190.8 43.6Q150 47.6 110 49.3T9.9 47.2zM14.1 51.2Q71.2 47.1 120 44.6T179.1 46.8Q150 51.4 110 53.7T14.1 51.2zM14.8 53.6Q68.8 49.9 120 49.3T179.7 50.8Q150 54.5 110 56.7T14.8 53.6z'/%3E%3C/g%3E%3Cpath d='M72.4 10.8Q114.4 9.5 156.3 9.8Q114.4 11.5 72.4 10.8zM69.1 18.5Q94.1 15.2 119.2 17.5Q94.1 20.2 69.1 18.5zM25 22.3Q55.4 19 85.9 21.3Q55.4 24 25 22.3zM25 26.2Q54.5 24.6 84 25.2Q54.5 27 25 26.2zM52.5 37.7Q103.5 34.7 154.5 36.7Q103.5 39.1 52.5 37.7zM28 41.5Q66.5 39.7 105 40.5Q66.5 42.4 28 41.5zM55.3 45.3Q103.3 43.4 151.4 44.3Q103.3 46.3 55.3 45.3zM67.8 49.2Q120.6 47.3 173.3 48.2Q120.6 50.1 67.8 49.2zM74.8 53Q101.6 51 128.4 52Q101.6 54 74.8 53z'/%3E%3C/svg%3E")}
+.chips{display:flex;gap:4px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.l{--l:34px}.chips.r{--r:34px}
+.chips.l,.chips.r{-webkit-mask-image:linear-gradient(90deg,#0000,#000 var(--l,0px),#000 calc(100% - var(--r,0px)),#0000);mask-image:linear-gradient(90deg,#0000,#000 var(--l,0px),#000 calc(100% - var(--r,0px)),#0000)}
+.chip{--c:var(--brand);--on:var(--onbrand);--b:var(--b1);position:relative;isolation:isolate;flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 18px 0 15px;font-weight:600;font-size:15px;white-space:nowrap}
+.chip:nth-child(3n+2){--b:var(--b2)}.chip:nth-child(3n){--b:var(--b3)}
+.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--c) var(--wash),var(--bg));-webkit-mask:var(--b) center/100% 100% no-repeat;mask:var(--b) center/100% 100% no-repeat}
+:root{--wash:27%}:root[data-night]{--wash:36%}
+:root[data-night] .chip:not(.sel) .ic{color:color-mix(in srgb,var(--c) 65%,#fff)!important}
+.chip.sel{color:var(--on);font-weight:700}
+.chip.sel::before{background:var(--c)}
+.chip.sel .ic{color:var(--on)!important}
+.chip.sel .ic [fill="#fff"]{fill:var(--c)}.chip.sel .ic [stroke="#fff"]{stroke:var(--c)}
+.chip.add{color:var(--soft)}
+.chip.add::before{background:var(--line)}
+.chip.fresh::before{animation:paint .38s ease-out both}
+@keyframes paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.chip.fresh::before{animation:none}}
 .btn{padding:0 18px;border-radius:12px;background:var(--brand);color:var(--onbrand);font-weight:700}
 .btn.ghost{background:var(--card);color:var(--ink)}
 .btn.danger{background:var(--acc);color:#fff}
@@ -93,7 +109,7 @@ h3{font-size:13px;color:var(--soft);font-weight:700;margin:18px 0 6px}
 #quick{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);padding-block:8px}
 #quick form{display:flex;gap:8px}
 #quick input{flex:1;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
-#qcats .chip{min-height:34px;font-size:13px;padding:0 10px}
+#qcats .chip{min-height:38px;font-size:13px;padding:0 14px 0 11px;gap:5px}#qcats .ic{width:19px;height:19px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 nav.tabs button{height:62px;font-size:13px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav.tabs button svg{width:22px;height:22px}
@@ -284,6 +300,7 @@ body.calpage .cell:not(.now) .n{text-shadow:0 0 3px var(--halo),0 0 6px var(--ha
     <h2 id="catH">New category</h2>
     <label class="f">Name<input id="cName" required maxlength="40" placeholder="e.g. Work, Reading, Gym"></label>
     <label class="f">Type (sets the fields you fill in)<select id="cKind"></select></label>
+    <label class="f">Place in the row<select id="cPos"></select></label>
     <div class="f" style="font-size:14px;font-weight:600;color:var(--soft)">Color</div>
     <div class="sw" id="cColors"></div>
     <div class="f" style="font-size:14px;font-weight:600;color:var(--soft)">Pin</div>
@@ -398,6 +415,9 @@ const ICONS={
 };
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(String(c))?c:'#5b6475';
 const okIcon=k=>Object.hasOwn(ICONS,k)?k:'star';
+/* white or dark letters, whichever reads better on this paint */
+const lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const paint=c=>{const k=okColor(c),l=lum(k);return `--c:${k};--on:${1.05/(l+.05)>=(l+.05)/(lum('#2a1020')+.05)?'#fff':'#2a1020'}`};
 const icon=(k,c,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" style="color:${okColor(c)}" aria-hidden="true">${ICONS[okIcon(k)]}</svg>`;
 const isTime=t=>/^\d{2}:\d{2}$/.test(String(t||''));
 const hasRem=i=>isTime(i.time)&&Number.isFinite(i.remind)&&i.remind>=0;
@@ -500,14 +520,14 @@ const DEFAULT_CATS=[['Work','#2f6bff','fish','work'],['Studying','#0bb0c4','cap'
 function emptyStart(){
   const P=[...DEFAULT_CATS,['Health','#ff6a3d','heart','general']];
   return `<div class="empty"><h2 style="margin-top:0">Start with a category</h2><p>Each category gets its own color and pin on the calendar. Tap one to add it, or make your own.</p>
-  <div class="presets">${P.map(p=>`<button class="chip" style="--c:${p[1]}" data-act="preset" data-p="${esc(JSON.stringify(p))}">${icon(p[2],p[1])}${p[0]}</button>`).join('')}<button class="chip add" data-act="newcat">+ New category</button></div></div>`;
+  <div class="presets">${P.map(p=>`<button class="chip" style="${paint(p[1])}" data-act="preset" data-p="${esc(JSON.stringify(p))}">${icon(p[2],p[1])}${p[0]}</button>`).join('')}<button class="chip add" data-act="newcat">+ New category</button></div></div>`;
 }
 
 function vLists(){
   const cats=catList();if(!cats.length)return emptyStart();
   if(!ui.cat||!S.cats[ui.cat])ui.cat=cats[0].id;
   const c={id:ui.cat,...S.cats[ui.cat]},t=today();
-  let h=`<div class="chips" role="tablist">${cats.map(k=>`<button class="chip ${k.id===c.id?'sel':''}" role="tab" aria-selected="${k.id===c.id}" style="--c:${okColor(k.color)}" data-act="cat" data-id="${esc(k.id)}">${icon(k.icon,k.color)}${esc(k.name)}</button>`).join('')}<button class="chip add" data-act="newcat">+ New</button></div>`;
+  let h=`<div class="chips" role="tablist">${cats.map(k=>`<button class="chip ${k.id===c.id?'sel':''}" role="tab" aria-selected="${k.id===c.id}" style="${paint(k.color)}" data-act="cat" data-id="${esc(k.id)}">${icon(k.icon,k.color)}${esc(k.name)}</button>`).join('')}<button class="chip add" data-act="newcat">+ New</button></div>`;
   h+=`<div class="toprow" style="margin-top:6px"><h2 style="flex:1;margin:8px 0">${icon(c.icon,c.color)}${esc(c.name)}</h2><button class="btn ghost small" data-act="editcat" data-id="${esc(c.id)}">Edit</button><button class="btn small" data-act="new" data-cat="${esc(c.id)}">+ Add</button></div>`;
   const all=itemList().filter(i=>i.cat===c.id);
   const habits=all.filter(i=>i.rep!=='none'&&(!i.end||i.end>=t));
@@ -591,6 +611,7 @@ const SEASON=['winter','spring','summer','autumn'];
 function render(){
   if(mode==='loading')return;
   document.querySelectorAll('nav.tabs button').forEach(b=>{if(b.dataset.tab===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  const at=$('#view .chips')?.scrollLeft||0;
   $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='lists'?vLists():ui.tab==='cal'?vCal():vStats();
   document.body.classList.toggle('calpage',ui.tab==='cal');
   if(ui.tab==='cal')$('#calpic').style.backgroundImage=`url("cal-${SEASON[Math.floor(Number(ui.month.slice(5))%12/3)]}.jpg")`;
@@ -598,8 +619,30 @@ function render(){
   $('#quick').hidden=!(ui.tab==='today'&&cats.length);
   if(!ui.qcat||!S.cats[ui.qcat])ui.qcat=cats[0]?.id||null;
   if(ui.qcat){const K=KINDS[kindOf(S.cats[ui.qcat])];$('#qin').placeholder=`Add ${K.title.toLowerCase()}, e.g. ${K.tph.replace(/^e\.g\. /,'')}`}
-  $('#qcats').innerHTML=cats.map(c=>`<button type="button" class="chip ${c.id===ui.qcat?'sel':''}" style="--c:${okColor(c.color)}" data-act="qcat" data-id="${esc(c.id)}">${icon(c.icon,c.color)}${esc(c.name)}</button>`).join('');
+  $('#qcats').innerHTML=cats.map(c=>`<button type="button" class="chip ${c.id===ui.qcat?'sel':''}" style="${paint(c.color)}" data-act="qcat" data-id="${esc(c.id)}">${icon(c.icon,c.color)}${esc(c.name)}</button>`).join('');
+  if(ui.tab==='lists')settle($('#view .chips'),at,'cat');
+  if(ui.tab==='today')settle($('#qcats'),null,'qcat');
+  shown=ui.tab;
 }
+/* keep the tab row where it was; when another tab is picked, paint it and slide it into view */
+const picked={};let shown='';
+function settle(box,at,key){
+  if(!box)return;
+  if(at!=null)box.scrollLeft=at;
+  const b=box.querySelector('.sel');
+  const back=shown!==ui.tab; /* coming from another page: jump there, no animation */
+  if(b&&(back||picked[key]!==ui[key])){
+    if(!back)b.classList.add('fresh');
+    picked[key]=ui[key];
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollTo({left:b.offsetLeft-box.offsetLeft-(box.clientWidth-b.offsetWidth)/2,behavior:still||back?'auto':'smooth'});
+  }
+  fade(box);
+}
+/* fade the side that has more tabs */
+const fade=x=>{x.classList.toggle('l',x.scrollLeft>4);x.classList.toggle('r',x.scrollLeft+x.clientWidth<x.scrollWidth-4)};
+document.addEventListener('scroll',e=>{if(e.target.classList?.contains('chips'))fade(e.target)},{capture:true,passive:true});
+addEventListener('resize',()=>document.querySelectorAll('.chips').forEach(fade));
 
 /* ---------- dialogs ---------- */
 let editId=null,catEdit=null,armed=null;
@@ -663,6 +706,8 @@ function openCat(id){
   catEdit=id;const c=id?S.cats[id]:{name:'',color:COLORS[catList().length%COLORS.length],icon:Object.keys(ICONS)[catList().length%Object.keys(ICONS).length],kind:'general'};
   $('#catH').textContent=id?'Edit category':'New category';$('#cName').value=c.name||'';
   $('#cKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v.label} · ${v.sub}</option>`).join('');$('#cKind').value=kindOf(c);
+  const rest=catList().filter(k=>k.id!==id),pos=id?catList().findIndex(k=>k.id===id):rest.length;
+  $('#cPos').innerHTML=[...rest,null].map((k,i)=>`<option value="${i}">${i?'After '+esc(rest[i-1].name):'First'}</option>`).join('');$('#cPos').value=pos;
   $('#cColors').innerHTML=COLORS.map(k=>`<label><input type="radio" name="col" value="${k}" ${k===okColor(c.color)?'checked':''} aria-label="Color ${k}"><span style="background:${k}"></span></label>`).join('');
   $('#cIcons').innerHTML=Object.keys(ICONS).map(k=>`<label><input type="radio" name="ico" value="${k}" ${k===okIcon(c.icon)?'checked':''} aria-label="${k}"><span>${icon(k,c.color)}</span></label>`).join('');
   $('#cDel').hidden=!id;disarm();$('#catDlg').showModal();
@@ -673,8 +718,10 @@ $('#catF').addEventListener('submit',e=>{
   const old=catEdit?S.cats[catEdit]:{order:catList().length};
   const id=catEdit||uid('c');
   ui.cat=id;ui.qcat=id;
-  put('cats',id,{...old,name,kind:$('#cKind').value,color:$('#cColors input:checked')?.value||COLORS[0],icon:$('#cIcons input:checked')?.value||'star'});
-  ui.cat=id;ui.qcat=id;$('#catDlg').close();
+  const ids=catList().map(k=>k.id).filter(k=>k!==id);ids.splice(Number($('#cPos').value),0,id);
+  put('cats',id,{...old,order:ids.indexOf(id),name,kind:$('#cKind').value,color:$('#cColors input:checked')?.value||COLORS[0],icon:$('#cIcons input:checked')?.value||'star'});
+  ids.forEach((k,n)=>{if(k!==id&&S.cats[k].order!==n)put('cats',k,{...S.cats[k],order:n})});
+  ui.cat=id;ui.qcat=id;shown='';render();$('#catDlg').close();
 });
 $('#cCancel').onclick=()=>$('#catDlg').close();
 $('#cDel').onclick=async()=>{

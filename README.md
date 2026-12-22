@@ -9,7 +9,7 @@ Built as a single-file web app (no framework, no build step). On iPhone you add 
 ## Features
 
 - **Your planner's name at the top.** Tap it to rename (e.g. "Rasha's calendar").
-- **Categories as tabs.** Starts with Work, Studying, Reading, Self care, Quran, Home and Movies. Create, rename, recolor and delete categories, each with one of 11 colors and 17 pin icons.
+- **Categories as tabs.** Starts with Work, Studying, Reading, Self care, Quran, Home and Movies. They look like painted brush strokes: pale until picked, then full color. Create, rename, recolor, reorder and delete categories, each with one of 11 colors and 17 pin icons.
 - **Fields that fit each tab.** Every category has a type that sets its fields: Studying asks for the *subject*, Reading the *book*, Work the *project*, Self care the *products or steps*, Quran the *surah or juz*, Home *cleaning or cooking* (one tap), Movies the *genre or platform*. Suggestions come from what you entered before.
 - **Tasks and habits.** One-time tasks, or repeating habits (every day, weekdays, weekly), with a from–to time (duration worked out for you) and a reminder.
 - **Time-based stats.** Time spent per week, per category and per day, plus breakdowns by subject, book, project or movie title.
